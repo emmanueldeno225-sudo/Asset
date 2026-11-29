@@ -32,7 +32,7 @@
  {
   "t": 4.22,
   "type": "hover_or_small_ui",
-  "desc": "touche d"
+  "desc": "touche D"
  },
  {
   "t": 4.4,
@@ -52,12 +52,12 @@
  {
   "t": 4.97,
   "type": "hover_or_small_ui",
-  "desc": "touche _"
+  "desc": "touche Maj"
  },
  {
   "t": 5.14,
   "type": "hover_or_small_ui",
-  "desc": "touche z"
+  "desc": "touche Z"
  },
  {
   "t": 5.36,

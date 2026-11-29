@@ -239,11 +239,7 @@ svg.ic { position: absolute; overflow: visible; }
             <!-- shared overlays -->
             <img id="flyAv" src="assets/avatar.png" alt="">
             <div id="splash" class="full" style="background:#000">
-              <svg id="splashNote" class="ic" viewBox="0 0 120 132">
-                <path d="M40 76 A24 24 0 1 0 64 100 V8 C70 30 86 42 104 42" fill="none" stroke="#25F4EE" stroke-width="18" stroke-linejoin="bevel" transform="translate(-4,-4)"/>
-                <path d="M40 76 A24 24 0 1 0 64 100 V8 C70 30 86 42 104 42" fill="none" stroke="#FE2C55" stroke-width="18" stroke-linejoin="bevel" transform="translate(4,4)"/>
-                <path d="M40 76 A24 24 0 1 0 64 100 V8 C70 30 86 42 104 42" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="bevel"/>
-              </svg>
+              <img id="splashNote" src="assets/tiktok-icon.png" style="position:absolute" alt="">
             </div>
             <div id="sb"><div id="sbTime">16:38</div>
               <svg id="sbIcons" class="ic" style="left:820px;top:58px" width="180" height="40" viewBox="0 0 180 40">
@@ -288,7 +284,7 @@ svg.ic { position: absolute; overflow: visible; }
   2.75  splash → fil « Pour toi »
   3.50  clic sur la loupe, 3.58 push de la page Recherche                  click + whoosh
   3.72  le clavier AZERTY monte
-  4.22–5.14  frappe « deno_z » (bulles de touches, suggestions)            ticks
+  4.22–5.14  frappe « DenoZ » (majuscule auto, Maj avant Z, bulles de touches)            ticks
   5.36  touche « rechercher », résultats Utilisateurs                      click, pop
   6.30  clic sur le compte, 6.45 push profil + avatar partagé qui vole      click + whoosh
   7.05  compteurs, 7.15 bulle « Thé ou café ? »                            pop
@@ -331,7 +327,8 @@ const KB = {};
 }
 
 // ── timeline constants ──
-const KEYS = [[4.22, 'd'], [4.40, 'e'], [4.56, 'n'], [4.75, 'o'], [4.97, '_'], [5.14, 'z']];
+const KEYS = [[4.22, 'D'], [4.40, 'e'], [4.56, 'n'], [4.75, 'o'], [4.97, 'shift'], [5.14, 'Z']];
+const QUERY = 'DenoZ';
 const T_GO = 5.36, T_RES = 5.42, T_PUSH1 = 3.58, T_PUSH2 = 6.45, T_FOLLOW = 9.62, T_REL = 9.77, T_ISL = 9.88, T_ISLX = 11.0, T_OUT = 16.35;
 const PRESSES = [[2.10, 2.22], [3.50, 3.58], [6.30, 6.42], [9.62, 9.77], [13.92, 14.02]];
 
@@ -383,13 +380,13 @@ function buildPaths() {
 { const t = $('#endTitle'); [...'Abonne-toi.'].forEach(c => { const s = document.createElement('span'); s.textContent = c; t.appendChild(s); }); }
 
 // ── suggestion rows ──
-const SUG_TXT = (q, s) => `<svg class="ic" style="left:62px;top:36px" width="52" height="52" viewBox="0 0 52 52"><circle cx="22" cy="22" r="15" fill="none" stroke="#8A8B91" stroke-width="4.5"/><line x1="33" y1="33" x2="45" y2="45" stroke="#8A8B91" stroke-width="5" stroke-linecap="round"/></svg><div class="t nw"><b>${q}</b>${s.slice(q.length)}</div>`;
-const SUG_ACC = q => `<img src="assets/avatar.png" alt=""><div class="t nw" style="top:12px"><b>${q}</b>${'deno_z'.slice(q.length)}</div><div class="t2 nw">DENO · 169,7 K followers</div>`;
+const SUG_TXT = (q, s) => `<svg class="ic" style="left:62px;top:36px" width="52" height="52" viewBox="0 0 52 52"><circle cx="22" cy="22" r="15" fill="none" stroke="#8A8B91" stroke-width="4.5"/><line x1="33" y1="33" x2="45" y2="45" stroke="#8A8B91" stroke-width="5" stroke-linecap="round"/></svg><div class="t nw"><b>${s.slice(0, q.length)}</b>${s.slice(q.length)}</div>`;
+const SUG_ACC = q => `<img src="assets/avatar.png" alt=""><div class="t nw" style="top:12px"><b>deno</b>_z</div><div class="t2 nw">DENO · 169,7 K followers</div>`;
 function sugRows(q) {
   if (!q) return ['', '', ''];
-  if (q.length < 3) return [SUG_TXT(q, 'deno digital'), SUG_TXT(q, 'deno ia'), SUG_TXT(q, 'deno_z')];
-  if (q.length < 5) return [SUG_ACC(q), SUG_TXT(q, 'deno digital'), SUG_TXT(q, 'deno ia')];
-  return [SUG_ACC(q), SUG_TXT(q, 'deno_z formation ia'), ''];
+  if (q.length < 3) return [SUG_TXT(q, 'Deno digital'), SUG_TXT(q, 'Deno ia'), SUG_TXT(q, 'DenoZ')];
+  if (q.length < 5) return [SUG_ACC(q), SUG_TXT(q, 'Deno digital'), SUG_TXT(q, 'DenoZ')];
+  return [SUG_ACC(q), SUG_TXT(q, 'DenoZ formation ia'), ''];
 }
 const sugCache = ['', '', ''];
 
@@ -430,8 +427,8 @@ function seek(t) {
     phS.style.opacity = seg(t, 2.5, 2.9);
   }
   // splash (black + note), sized to match the icon's note at the start of the morph
-  const sp = SP(t, 2.22, 0.55, 0.9), noteSz = lerp(560, 300, sp);
-  const sn = $('#splashNote'); sn.style.width = noteSz + 'px'; sn.style.height = noteSz * 1.1 + 'px'; sn.style.left = (540 - noteSz / 2) + 'px'; sn.style.top = (1170 - noteSz * 0.55) + 'px';
+  const sp = SP(t, 2.22, 0.55, 0.9), noteSz = lerp(1330, 330, sp);
+  const sn = $('#splashNote'); sn.style.width = sn.style.height = noteSz + 'px'; sn.style.left = (540 - noteSz / 2) + 'px'; sn.style.top = (1170 - noteSz / 2) + 'px';
   $('#splash').style.opacity = 1 - seg(t, 2.72, 2.95);
   $('#splash').style.visibility = t < 2.95 ? 'visible' : 'hidden';
 
@@ -450,8 +447,11 @@ function seek(t) {
   // search: keyboard, typing, suggestions, results
   const kbUp = SP(t, 3.72, 0.42, 1), kbDown = SP(t, T_RES, 0.38, 1);
   $('#kbd').style.transform = `translateY(${850 * (1 - kbUp) + 850 * kbDown}px)`;
-  let n = 0; KEYS.forEach(([tk]) => { if (t >= tk) n++; });
-  const q = 'deno_z'.slice(0, n);
+  let n = 0; KEYS.forEach(([tk, c]) => { if (t >= tk && c !== 'shift') n++; });
+  const q = QUERY.slice(0, n);
+  const caps = t < 4.22 || (t >= 4.97 && t < 5.14);
+  'azertyuiopqsdfghjklmwxcvbn'.split('').forEach(c => { const L = caps ? c.toUpperCase() : c; if (KB[c].el.textContent !== L) KB[c].el.textContent = L; });
+  KB.shift.el.style.background = caps && t > 3.7 ? '#fff' : '';
   $('#fieldText').textContent = q || 'Rechercher'; $('#fieldText').style.color = q ? '#161823' : '#A1A2A7';
   const ftw = q ? $('#fieldText').offsetWidth : 0;
   $('#caret').style.left = (92 + ftw + 4) + 'px';
@@ -462,7 +462,7 @@ function seek(t) {
   // key balloons
   const bl = $('#balloon'); bl.style.opacity = 0;
   Object.values(KB).forEach(k => k.el.style.filter = '');
-  KEYS.forEach(([tk, c]) => { if (t >= tk - 0.01 && t < tk + 0.13) { const key = KB[c === '_' ? '123' : c]; if (c === '_') { key.el.style.filter = 'brightness(.8)'; return; }
+  KEYS.forEach(([tk, c]) => { if (t >= tk - 0.01 && t < tk + 0.13) { const key = KB[c === 'shift' ? 'shift' : c.toLowerCase()]; if (c === 'shift') { key.el.style.filter = 'brightness(.85)'; return; }
     bl.style.opacity = 1; bl.textContent = c; bl.style.left = (key.x + key.w / 2 - 75) + 'px'; bl.style.top = (key.y - 112) + 'px'; } });
   if (t >= T_GO - 0.01 && t < T_GO + 0.14) KB.go.el.style.filter = 'brightness(.82)';
   // results stagger in (one entrance per group, varied by importance)
