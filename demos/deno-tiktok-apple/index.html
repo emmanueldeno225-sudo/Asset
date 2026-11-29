@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deno sur TikTok</title>
+<style>
+@font-face { font-family: 'Inter'; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'TikTok Sans'; src: url(fonts/tiktoksans.woff2) format('woff2'); font-weight: 100 900; }
+:root { --ink: #1D1D1F; --tt: #161823; --red: #FE2C55; --cyan: #25F4EE; --grey: #F1F1F2; --muted: #8A8B91; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #e9e9ee; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0;
+  background: linear-gradient(180deg, #F6F6F8 0%, #EEEFF5 55%, #E8EAF3 100%); font-family: 'Inter', system-ui, sans-serif; }
+.abs { position: absolute; left: 0; top: 0; }
+.full { position: absolute; inset: 0; }
+.nw { white-space: nowrap; }
+img { display: block; }
+#world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+#glows { opacity: 0; }
+
+/* intro */
+#title { position: absolute; left: 0; top: 790px; width: 1080px; text-align: center; font-weight: 700; font-size: 118px; line-height: 1.08; letter-spacing: -0.035em; color: var(--ink); }
+#title .wd { display: inline-block; }
+#iconWrap { position: absolute; left: 390px; top: 810px; width: 300px; height: 300px; }
+#icon { width: 300px; height: 300px; }
+#iconShadow { position: absolute; left: 30px; top: 250px; width: 240px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.28), rgba(0,0,0,0)); }
+
+/* phone */
+#phoneWrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2600px; perspective-origin: 540px 960px; }
+#phone, #phoneShadow { position: absolute; left: 132px; top: 98px; width: 816px; height: 1724px; border-radius: 124px; transform-origin: 408px 862px; }
+#phoneShadow { box-shadow: 0 70px 140px rgba(30,30,60,.22), 0 20px 40px rgba(30,30,60,.12); background: #0b0b0d; }
+#phone { background: #0b0b0d; box-shadow: inset 0 0 0 3px #3a3a3f, inset 0 0 0 7px #0b0b0d, inset 0 0 0 9px #26262a; }
+#screen { position: absolute; left: 18px; top: 17px; width: 780px; height: 1690px; border-radius: 106px; overflow: hidden; background: #000; }
+#ui { position: absolute; left: 0; top: 0; width: 1080px; height: 2340px; transform: scale(0.722222); transform-origin: 0 0; font-family: 'TikTok Sans', 'Inter', sans-serif; color: var(--tt); overflow: hidden; }
+.page { position: absolute; left: 0; top: 0; width: 1080px; height: 2340px; overflow: hidden; }
+.dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+svg.ic { position: absolute; overflow: visible; }
+
+/* status bar + island */
+#sb { position: absolute; left: 0; top: 0; width: 1080px; height: 140px; font-family: 'Inter'; font-weight: 600; font-size: 46px; }
+#sbTime { position: absolute; left: 112px; top: 50px; letter-spacing: -0.01em; }
+#sbIcons { position: absolute; right: 92px; top: 56px; }
+#island { position: absolute; background: #000; overflow: hidden; }
+#islandIn { position: absolute; left: 0; top: 0; width: 1000px; height: 190px; font-family: 'Inter'; }
+#home { position: absolute; left: 380px; top: 2300px; width: 320px; height: 12px; border-radius: 6px; }
+
+/* feed */
+#pFeed { background: #111; }
+#feedBg { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2460px; object-fit: cover; filter: blur(6px) brightness(.78) saturate(1.1); }
+#feedShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,.65) 100%); }
+.ftab { position: absolute; top: 158px; font-size: 46px; font-weight: 600; color: rgba(255,255,255,.62); }
+#feedCap { position: absolute; left: 44px; top: 1900px; width: 820px; color: #fff; font-size: 40px; line-height: 1.35; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+#nav { position: absolute; left: 0; top: 2180px; width: 1080px; height: 160px; background: #000; color: #fff; font-size: 28px; }
+.navi { position: absolute; top: 92px; width: 216px; text-align: center; opacity: .85; }
+
+/* search */
+#pSearch { background: #fff; }
+#field { position: absolute; left: 116px; top: 132px; width: 690px; height: 96px; border-radius: 48px; background: var(--grey); }
+#fieldText { position: absolute; left: 92px; top: 22px; font-size: 44px; font-weight: 500; }
+#caret { position: absolute; top: 24px; width: 4px; height: 50px; background: var(--red); border-radius: 2px; }
+#goBtn { position: absolute; left: 832px; top: 156px; font-size: 40px; font-weight: 700; color: var(--red); }
+.sg { position: absolute; left: 0; width: 1080px; height: 120px; }
+.sg .t { position: absolute; left: 150px; top: 32px; font-size: 42px; color: #8A8B91; }
+.sg .t b { color: var(--tt); font-weight: 700; }
+.sg img { position: absolute; left: 50px; top: 18px; width: 84px; height: 84px; border-radius: 50%; }
+.sg .t2 { position: absolute; left: 150px; top: 64px; font-size: 32px; color: var(--muted); }
+#kbd { position: absolute; left: 0; top: 1490px; width: 1080px; height: 850px; background: #D3D5DB; }
+.key { position: absolute; height: 128px; border-radius: 14px; background: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.28); font-family: 'Inter'; font-size: 54px; color: #111; text-align: center; line-height: 128px; }
+.key.fn { background: #ADB1BB; font-size: 36px; }
+#kGo { background: #0A84FF; color: #fff; font-size: 36px; }
+#balloon { position: absolute; width: 150px; height: 240px; border-radius: 26px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-family: 'Inter'; font-size: 84px; text-align: center; line-height: 150px; color: #111; opacity: 0; }
+#tabs { position: absolute; left: 0; top: 250px; width: 1080px; height: 90px; border-bottom: 2px solid #ECECEE; font-size: 40px; font-weight: 600; color: var(--muted); }
+#tabs span { position: absolute; top: 18px; }
+#card { position: absolute; left: 24px; top: 368px; width: 1032px; height: 196px; border-radius: 28px; }
+#cardBg { position: absolute; inset: 0; border-radius: 28px; background: #EDEDF0; opacity: 0; }
+#resAv { position: absolute; left: 36px; top: 13px; width: 170px; height: 170px; border-radius: 50%; }
+#cardName { position: absolute; left: 236px; top: 40px; font-size: 48px; font-weight: 800; }
+#cardSub { position: absolute; left: 236px; top: 106px; font-size: 36px; color: var(--muted); }
+#cardBtn { position: absolute; left: 800px; top: 54px; width: 210px; height: 88px; border-radius: 14px; background: var(--red); color: #fff; font-size: 40px; font-weight: 700; text-align: center; line-height: 88px; }
+#vidsLbl { position: absolute; left: 40px; top: 616px; font-size: 46px; font-weight: 800; }
+.vt { position: absolute; top: 700px; width: 490px; }
+.vt img { width: 490px; height: 567px; object-fit: cover; border-radius: 18px; }
+.vt div { margin-top: 18px; font-size: 36px; line-height: 1.3; font-weight: 600; }
+
+/* profile */
+#pProfile { background: #fff; }
+#banner { position: absolute; left: 0; top: 0; width: 1080px; height: 600px; object-fit: cover; }
+#bannerFade { position: absolute; left: 0; top: 0; width: 1080px; height: 602px; background: linear-gradient(180deg, rgba(10,20,60,.18) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,.75) 72%, #fff 100%); }
+.glass { position: absolute; top: 128px; width: 100px; height: 100px; border-radius: 50%; background: rgba(20,20,30,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+#pName { position: absolute; left: 46px; top: 300px; font-size: 104px; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+#pHandle { position: absolute; left: 50px; top: 420px; font-size: 42px; color: var(--muted); }
+#pAvWrap { position: absolute; left: 748px; top: 316px; width: 264px; height: 264px; border-radius: 50%; background: #fff; }
+#pAv { position: absolute; left: 7px; top: 7px; width: 250px; height: 250px; border-radius: 50%; }
+#badge { position: absolute; left: 196px; top: 196px; width: 70px; height: 70px; border-radius: 50%; background: var(--red); border: 6px solid #fff; }
+#note { position: absolute; left: 700px; top: 170px; width: 300px; height: 128px; border-radius: 40px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.12); font-size: 40px; line-height: 1.15; color: #6B6B72; text-align: center; padding-top: 16px; transform-origin: 30% 120%; }
+#note i { position: absolute; border-radius: 50%; background: #fff; }
+.st { position: absolute; top: 498px; }
+.st b { display: block; font-size: 56px; font-weight: 800; letter-spacing: -0.01em; }
+.st span { display: block; margin-top: 4px; font-size: 38px; color: var(--muted); }
+.pbtn { position: absolute; top: 676px; height: 104px; border-radius: 16px; font-size: 44px; font-weight: 700; text-align: center; line-height: 104px; }
+#follow { left: 46px; width: 494px; background: var(--red); color: #fff; overflow: hidden; }
+#fA, #fB { position: absolute; left: 0; top: 0; width: 494px; }
+#msg { left: 556px; width: 384px; background: var(--grey); }
+#more { left: 956px; width: 80px; background: var(--grey); }
+#bio { position: absolute; left: 46px; top: 818px; width: 1000px; font-size: 41px; line-height: 1.42; }
+#bio > div { position: relative; }
+#bio b { font-weight: 800; }
+#b4 { margin-top: 18px; }
+#b4 .pill { position: absolute; left: -16px; top: -6px; right: 90px; bottom: -6px; border-radius: 16px; background: #EFEFF2; opacity: 0; }
+#b4 span { position: relative; font-weight: 800; }
+.hl { position: absolute; top: 1176px; width: 170px; text-align: center; font-size: 34px; }
+.hl .ring { width: 162px; height: 162px; margin: 0 auto; border-radius: 50%; border: 5px solid #D7D7DB; padding: 8px; }
+.hl img { width: 136px; height: 136px; border-radius: 50%; }
+.hl div.l { margin-top: 12px; }
+#ptabs { position: absolute; left: 0; top: 1452px; width: 1080px; height: 110px; border-bottom: 2px solid #ECECEE; }
+#ptabs i { position: absolute; left: 120px; top: 104px; width: 120px; height: 6px; background: var(--tt); border-radius: 3px; }
+.gt { position: absolute; top: 1566px; width: 357px; height: 413px; overflow: hidden; }
+.gt img { width: 357px; height: 413px; object-fit: cover; }
+.gt span { position: absolute; left: 18px; bottom: 14px; color: #fff; font-size: 34px; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+#flyAv { position: absolute; border-radius: 50%; opacity: 0; }
+
+/* cursor + ripples + end card */
+#cursor { position: absolute; left: 0; top: 0; width: 60px; height: 87px; transform-origin: 4px 4px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.rip { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(60,60,70,.22); border: 2px solid rgba(255,255,255,.7); opacity: 0; }
+#endTitle { position: absolute; left: 0; top: 1250px; width: 1080px; text-align: center; font-size: 124px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); }
+#endTitle span { display: inline-block; }
+#endPill { position: absolute; top: 1440px; height: 132px; border-radius: 66px; background: #000; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+#endPillIn { position: absolute; left: 0; top: 0; width: 660px; height: 132px; color: #fff; }
+#endSub { position: absolute; left: 0; top: 1622px; width: 1080px; text-align: center; font-size: 46px; font-weight: 500; color: #6E6E73; letter-spacing: -0.01em; }
+
+#ui-ctl { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; display: flex; gap: 12px; align-items: center; background: rgba(20,20,24,.92); color: #fff; font: 13px system-ui, sans-serif; z-index: 9; }
+#ui-ctl button { background: #fff; color: #000; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+#ui-ctl input { flex: 1; }
+.render #ui-ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="glows" class="abs" width="1080" height="1920"></canvas>
+  <div id="world">
+    <!-- intro -->
+    <div id="title"><span class="wd">Trouve-moi</span><br><span class="wd">sur</span> <span class="wd">TikTok.</span></div>
+    <div id="iconWrap"><div id="iconShadow"></div><img id="icon" src="assets/tiktok-icon.png" alt=""></div>
+
+    <!-- phone -->
+    <div id="phoneWrap">
+      <div id="phoneShadow"></div>
+      <div id="phone">
+        <div id="screen">
+          <div id="ui">
+            <!-- FEED -->
+            <div id="pFeed" class="page">
+              <img id="feedBg" src="assets/t1.png" alt="">
+              <div id="feedShade"></div>
+              <div class="ftab nw" style="left:228px">Abonnements</div>
+              <div class="ftab nw" style="left:600px;color:#fff;font-weight:700">Pour toi</div>
+              <div style="position:absolute;left:652px;top:226px;width:76px;height:7px;border-radius:4px;background:#fff"></div>
+              <svg class="ic" style="left:968px;top:146px" width="64" height="64" viewBox="0 0 52 52"><circle cx="22" cy="22" r="15" fill="none" stroke="#fff" stroke-width="5"/><line x1="33" y1="33" x2="45" y2="45" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg>
+              <!-- right rail -->
+              <div style="position:absolute;left:918px;top:1160px;width:116px;height:116px;border-radius:50%;border:4px solid #fff;overflow:hidden"><img src="assets/avatar.png" style="width:108px;height:108px" alt=""></div>
+              <div style="position:absolute;left:952px;top:1252px;width:48px;height:48px;border-radius:50%;background:#FE2C55;color:#fff;font:700 40px/46px Inter;text-align:center">+</div>
+              <svg class="ic" style="left:922px;top:1360px" width="108" height="100" viewBox="0 0 52 48"><path d="M26 44 C8 30 3 22 3 14.5 C3 8 8 3 15 3 C20 3 24 6 26 9.5 C28 6 32 3 37 3 C44 3 49 8 49 14.5 C49 22 44 30 26 44Z" fill="#fff"/></svg>
+              <svg class="ic" style="left:926px;top:1530px" width="100" height="96" viewBox="0 0 52 50"><path d="M26 4 C13 4 4 12 4 23 C4 29 7 34 12 37 L10 47 L21 41 C23 41.5 24.5 42 26 42 C39 42 48 34 48 23 C48 12 39 4 26 4Z" fill="#fff"/></svg>
+              <svg class="ic" style="left:932px;top:1690px" width="88" height="100" viewBox="0 0 44 52"><path d="M6 4 H38 V48 L22 37 L6 48Z" fill="#fff"/></svg>
+              <svg class="ic" style="left:924px;top:1850px" width="104" height="92" viewBox="0 0 52 46"><path d="M30 4 L50 22 L30 40 V30 C16 30 8 34 2 44 C4 28 12 16 30 14Z" fill="#fff"/></svg>
+              <div id="feedCap"><b style="font-size:44px">deno_z</b><br>Créer de belles affiches publicitaires avec ChatGPT</div>
+              <div id="nav">
+                <div class="navi" style="left:0">Accueil</div><div class="navi" style="left:216px">Amis</div>
+                <div style="position:absolute;left:470px;top:28px;width:140px;height:84px">
+                  <div style="position:absolute;left:0;top:0;width:126px;height:84px;border-radius:20px;background:#25F4EE"></div>
+                  <div style="position:absolute;left:14px;top:0;width:126px;height:84px;border-radius:20px;background:#FE2C55"></div>
+                  <div style="position:absolute;left:7px;top:0;width:126px;height:84px;border-radius:20px;background:#fff;color:#000;font:700 60px/84px Inter;text-align:center">+</div>
+                </div>
+                <div class="navi" style="left:648px">Messages</div><div class="navi" style="left:864px">Profil</div>
+              </div>
+              <div class="dim" id="feedDim"></div>
+            </div>
+
+            <!-- SEARCH -->
+            <div id="pSearch" class="page">
+              <svg class="ic" style="left:40px;top:150px" width="56" height="60" viewBox="0 0 40 52"><polyline points="30,6 10,26 30,46" fill="none" stroke="#161823" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div id="field">
+                <svg class="ic" style="left:30px;top:24px" width="48" height="48" viewBox="0 0 52 52"><circle cx="22" cy="22" r="15" fill="none" stroke="#8A8B91" stroke-width="5"/><line x1="33" y1="33" x2="45" y2="45" stroke="#8A8B91" stroke-width="5.5" stroke-linecap="round"/></svg>
+                <div id="fieldText" class="nw"></div><div id="caret"></div>
+              </div>
+              <div id="goBtn" class="nw">Rechercher</div>
+              <div id="sugs"><div class="sg" id="sg0" style="top:262px"></div><div class="sg" id="sg1" style="top:382px"></div><div class="sg" id="sg2" style="top:502px"></div></div>
+              <div id="res">
+                <div id="tabs"><span style="left:48px">Top</span><span style="left:170px;color:#161823">Utilisateurs</span><span style="left:430px">Vidéos</span><span style="left:620px">Sons</span><span style="left:790px">LIVE</span><span style="left:930px">Lieux</span>
+                  <div style="position:absolute;left:170px;top:82px;width:214px;height:6px;border-radius:3px;background:#161823"></div></div>
+                <div id="card"><div id="cardBg"></div><img id="resAv" src="assets/avatar.png" alt="">
+                  <div id="cardName" class="nw">DENO ⭐</div><div id="cardSub" class="nw">deno_z · 169,7 K followers</div><div id="cardBtn">Suivre</div></div>
+                <div id="vidsLbl">Vidéos</div>
+                <div class="vt" id="vt1" style="left:40px"><img src="assets/t1.png" alt=""><div>Créer de belles affiches publicitaires avec ChatGPT</div></div>
+                <div class="vt" id="vt2" style="left:550px"><img src="assets/t3.png" alt=""><div>Ton jumeau IA crée du contenu à ta place</div></div>
+              </div>
+              <div id="kbd"><div id="balloon"></div></div>
+              <div class="dim" id="searchDim"></div>
+            </div>
+
+            <!-- PROFILE -->
+            <div id="pProfile" class="page">
+              <img id="banner" src="assets/banner-blur.jpg" alt=""><div id="bannerFade"></div>
+              <div class="glass" style="left:40px"><svg class="ic" style="left:28px;top:24px" width="40" height="52" viewBox="0 0 40 52"><polyline points="30,6 10,26 30,46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="glass" style="left:820px"><svg class="ic" style="left:26px;top:24px" width="48" height="52" viewBox="0 0 48 52"><path d="M24 4 C15 4 10 11 10 19 V30 L5 38 H43 L38 30 V19 C38 11 33 4 24 4Z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/><path d="M18 43 C19 47 21 49 24 49 C27 49 29 47 30 43" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+              <div class="glass" style="left:940px"><svg class="ic" style="left:24px;top:26px" width="52" height="46" viewBox="0 0 52 46"><path d="M30 4 L50 22 L30 40 V30 C16 30 8 34 2 44 C4 28 12 16 30 14Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></div>
+              <div id="pName" class="nw">DENO <span style="font-size:70px;vertical-align:10px">⭐</span></div>
+              <div id="pHandle" class="nw">@deno_z</div>
+              <div id="pAvWrap"><img id="pAv" src="assets/avatar.png" alt="">
+                <div id="badge"><svg class="ic" id="bPlus" style="left:11px;top:11px" width="36" height="36" viewBox="0 0 36 36"><path d="M18 6 V30 M6 18 H30" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+                  <svg class="ic" id="bCheck" style="left:11px;top:11px" width="36" height="36" viewBox="0 0 36 36"><polyline points="7,19 15,27 29,10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div id="note">Thé ou<br>café ?<i style="left:92px;top:122px;width:30px;height:30px"></i><i style="left:76px;top:150px;width:16px;height:16px"></i></div>
+              <div class="st" style="left:46px"><b id="s1">52</b><span>Suivis</span></div>
+              <div class="st" style="left:252px"><b id="s2">169,7 K</b><span>Followers</span></div>
+              <div class="st" style="left:476px"><b id="s3">686,8 K</b><span>J'aime</span></div>
+              <div class="pbtn" id="follow"><div id="fA">Suivre</div><div id="fB" class="nw"><svg style="display:inline-block;vertical-align:-6px;margin-right:12px" width="44" height="40" viewBox="0 0 44 40"><circle cx="15" cy="11" r="8" fill="none" stroke="#161823" stroke-width="4"/><path d="M2 36 C3 26 9 22 15 22 C19 22 22 23 24 25" fill="none" stroke="#161823" stroke-width="4" stroke-linecap="round"/><polyline id="fCheck" points="25,29 31,35 42,22" fill="none" stroke="#161823" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg>Suivi</div></div>
+              <div class="pbtn" id="msg">Message</div>
+              <div class="pbtn" id="more"><svg style="display:inline-block;vertical-align:2px" width="30" height="18" viewBox="0 0 30 18"><polyline points="3,3 15,15 27,3" fill="none" stroke="#161823" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div id="bio">
+                <div id="b1"><span>🤖 <b>Formation IA</b> &amp; <b>Business Digital</b></span></div>
+                <div id="b2"><span>🎓 Je t'apprends à utiliser <b>l'IA</b> pour développer ton business.</span></div>
+                <div id="b3"><span><b>Accède</b> à mes formations👇</span></div>
+                <div id="b4"><div class="pill"></div><span>https://denoservice.mychariow.shop</span></div>
+              </div>
+              <div class="hl" id="hl1" style="left:36px"><div class="ring"><img src="assets/h1.png" alt=""></div><div class="l nw">FORMATI...</div></div>
+              <div class="hl" id="hl2" style="left:236px"><div class="ring"><img src="assets/h2.png" alt=""></div><div class="l nw">Temps fort</div></div>
+              <div id="ptabs">
+                <svg class="ic" style="left:146px;top:30px" width="68" height="56" viewBox="0 0 52 44"><rect x="3" y="3" width="46" height="38" rx="6" fill="none" stroke="#161823" stroke-width="4"/><path d="M18 3 V41 M34 3 V41 M3 22 H49" stroke="#161823" stroke-width="4"/></svg>
+                <svg class="ic" style="left:508px;top:30px" width="64" height="56" viewBox="0 0 52 44"><path d="M8 18 V14 C8 10 11 7 15 7 H42 M36 1 L43 7 L36 13 M44 26 V30 C44 34 41 37 37 37 H10 M16 31 L9 37 L16 43" fill="none" stroke="#8A8B91" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="ic" style="left:868px;top:30px" width="64" height="58" viewBox="0 0 52 48"><path d="M26 44 C8 30 3 22 3 14.5 C3 8 8 3 15 3 C20 3 24 6 26 9.5 C28 6 32 3 37 3 C44 3 49 8 49 14.5 C49 22 44 30 26 44Z" fill="none" stroke="#8A8B91" stroke-width="4"/></svg>
+                <i></i></div>
+              <div class="gt" id="g1" style="left:0"><img src="assets/t1.png" alt=""><span>▷ 252</span></div>
+              <div class="gt" id="g2" style="left:361px"><img src="assets/t2.png" alt=""><span>▷ 723</span></div>
+              <div class="gt" id="g3" style="left:722px"><img src="assets/t3.png" alt=""><span>▷ 19,7 K</span></div>
+            </div>
+
+            <!-- shared overlays -->
+            <img id="flyAv" src="assets/avatar.png" alt="">
+            <div id="splash" class="full" style="background:#000">
+              <svg id="splashNote" class="ic" viewBox="0 0 120 132">
+                <path d="M40 76 A24 24 0 1 0 64 100 V8 C70 30 86 42 104 42" fill="none" stroke="#25F4EE" stroke-width="18" stroke-linejoin="bevel" transform="translate(-4,-4)"/>
+                <path d="M40 76 A24 24 0 1 0 64 100 V8 C70 30 86 42 104 42" fill="none" stroke="#FE2C55" stroke-width="18" stroke-linejoin="bevel" transform="translate(4,4)"/>
+                <path d="M40 76 A24 24 0 1 0 64 100 V8 C70 30 86 42 104 42" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="bevel"/>
+              </svg>
+            </div>
+            <div id="sb"><div id="sbTime">16:38</div>
+              <svg id="sbIcons" class="ic" style="left:820px;top:58px" width="180" height="40" viewBox="0 0 180 40">
+                <g class="sbf"><rect x="0" y="26" width="8" height="12" rx="2"/><rect x="12" y="19" width="8" height="19" rx="2"/><rect x="24" y="11" width="8" height="27" rx="2"/><rect x="36" y="3" width="8" height="35" rx="2"/>
+                <path d="M62 16 C72 6 92 6 102 16 L97 21 C90 14 74 14 67 21Z M72 26 C78 20 86 20 92 26 L82 36Z"/>
+                <rect x="118" y="6" width="52" height="28" rx="8" fill="none" stroke-width="3" class="sbs"/><rect x="123" y="11" width="38" height="18" rx="4"/><rect x="172" y="15" width="4" height="10" rx="2"/></g></svg>
+            </div>
+            <div id="island"><div id="islandIn">
+              <img src="assets/avatar.png" style="position:absolute;left:40px;top:40px;width:110px;height:110px;border-radius:50%" alt="">
+              <div style="position:absolute;left:180px;top:46px;font-size:46px;font-weight:700;color:#fff" class="nw">Tu suis DENO</div>
+              <div style="position:absolute;left:180px;top:106px;font-size:36px;color:#98989F" class="nw">@deno_z · TikTok</div>
+              <div style="position:absolute;left:860px;top:50px;width:90px;height:90px;border-radius:50%;background:#34C759"><svg style="position:absolute;left:20px;top:22px" width="50" height="46" viewBox="0 0 36 36"><polyline id="iCheck" points="7,19 15,27 29,10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="36" stroke-dashoffset="36"/></svg></div>
+            </div></div>
+            <div id="home"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- end card -->
+    <div id="endTitle" class="nw"></div>
+    <div id="endPill"><div id="endPillIn">
+      <img src="assets/avatar.png" style="position:absolute;left:18px;top:16px;width:100px;height:100px;border-radius:50%" alt="">
+      <div style="position:absolute;left:142px;top:30px;font-size:60px;font-weight:700;letter-spacing:-0.02em" class="nw">@deno_z</div>
+      <img src="assets/tiktok-icon.png" style="position:absolute;left:540px;top:20px;width:92px;height:92px" alt="">
+    </div></div>
+    <div id="endSub" class="nw">Formation IA &amp; Business Digital</div>
+
+    <div class="rip" id="r0"></div><div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div><div class="rip" id="r4"></div><div class="rip" id="r5"></div>
+    <svg id="cursor" viewBox="0 0 22 32"><path d="M1.5 1.5 L1.5 24 L7 18.8 L10.8 28 L14.6 26.4 L10.9 17.6 L18.2 17.6 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
+<div id="ui-ctl"><button id="pp">▶ Lecture</button><input id="scrub" type="range" min="0" max="20" step="0.001" value="0"><span id="tl">0.00 s</span></div>
+
+<script>
+/* ─────────────── PLAN (20 s, 1080×1920, 60 i/s) ───────────────
+  0.10  « Trouve-moi / sur TikTok. » mot à mot, sortie de flou               (whoosh doux)
+  1.22  le titre se dissout, l'icône TikTok 3D se matérialise              pop
+  1.45  le curseur entre, 2.10 appui sur l'icône                           click
+  2.22  ouverture d'app iOS : l'icône devient l'iPhone (ressort)            whoosh
+  2.75  splash → fil « Pour toi »
+  3.50  clic sur la loupe, 3.58 push de la page Recherche                  click + whoosh
+  3.72  le clavier AZERTY monte
+  4.22–5.14  frappe « deno_z » (bulles de touches, suggestions)            ticks
+  5.36  touche « rechercher », résultats Utilisateurs                      click, pop
+  6.30  clic sur le compte, 6.45 push profil + avatar partagé qui vole      click + whoosh
+  7.05  compteurs, 7.15 bulle « Thé ou café ? »                            pop
+  7.6–8.6 la caméra suit le curseur sur les stats
+  9.62  appui « Suivre » → « Suivi ✓ », badge + → ✓                        click + ding
+  9.88  Dynamic Island : « Tu suis DENO »                                  ding
+  11.35–14.2 lecture de la bio façon paroles Apple Music, caméra qui suit   ticks légers
+  14.25–15.8 stories à la une puis les 3 vidéos
+  16.35 l'iPhone bascule en 3D et recule                                    whoosh
+  16.95 « Abonne-toi. », 17.45 pilule @deno_z, 18.0 sous-titre               impact doux, ding
+──────────────────────────────────────────────────────────────── */
+window.VIDEO = { w: 1080, h: 1920, duration: 20 };
+const RENDER = location.search.includes('render');
+if (RENDER) document.documentElement.classList.add('render');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// ── helpers ──
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const SP = (t, t0, resp = 0.4, damp = 1) => spring(t - t0, 2 * Math.PI / resp, damp);       // Apple: response + damping ratio
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => (x = clamp(x), 1 - Math.pow(1 - x, 3));
+const easeIn = x => (x = clamp(x), x * x * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const bell = (t, a, b, c, d) => ease(seg(t, a, b)) * (1 - ease(seg(t, c, d)));
+const kf = keys => t => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) { const [a, va] = keys[i - 1], [b, vb, e = ease] = keys[i]; if (t <= b) return lerp(va, vb, e((t - a) / (b - a))); } return keys[keys.length - 1][1]; };
+const mixc = (c1, c2, k) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const a = p(c1), b = p(c2); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`; };
+const K = 780 / 1080, SX = 150, SY = 115;                                   // screen origin in world space
+const W = (x, y) => [SX + x * K, SY + y * K];                                // content → world
+
+// ── keyboard (AZERTY iOS) ──
+const KB = {};
+{ const kbd = $('#kbd'); const add = (id, label, x, y, w, cls = '') => { const d = document.createElement('div'); d.className = 'key ' + cls; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = w + 'px'; d.textContent = label; if (id === 'go') d.id = 'kGo'; kbd.insertBefore(d, $('#balloon')); KB[id] = { el: d, x, y, w }; };
+  const r1 = 'azertyuiop', r2 = 'qsdfghjklm', kw = 96, g = 11.8;
+  [...r1].forEach((c, i) => add(c, c, 6 + i * (kw + g), 30, kw));
+  [...r2].forEach((c, i) => add(c, c, 6 + i * (kw + g), 178, kw));
+  add('shift', '⇧', 6, 326, 140, 'fn'); [...'wxcvbn'].forEach((c, i) => add(c, c, 166 + i * (kw + g), 326, kw)); add("'", "'", 166 + 6 * (kw + g), 326, kw); add('del', '⌫', 934, 326, 140, 'fn');
+  add('123', '123', 6, 474, 140, 'fn'); add('emo', '🙂', 158, 474, 110, 'fn'); add('space', 'espace', 280, 474, 520); add('go', 'rechercher', 812, 474, 262); KB.go.el.id = 'kGo';
+}
+
+// ── timeline constants ──
+const KEYS = [[4.22, 'd'], [4.40, 'e'], [4.56, 'n'], [4.75, 'o'], [4.97, '_'], [5.14, 'z']];
+const T_GO = 5.36, T_RES = 5.42, T_PUSH1 = 3.58, T_PUSH2 = 6.45, T_FOLLOW = 9.62, T_REL = 9.77, T_ISL = 9.88, T_ISLX = 11.0, T_OUT = 16.35;
+const PRESSES = [[2.10, 2.22], [3.50, 3.58], [6.30, 6.42], [9.62, 9.77], [13.92, 14.02]];
+
+// ── built after fonts/images load: bio geometry, cursor path, baked camera ──
+let cursorX, cursorY, camBake, BIO = [];
+function contentRect(el) { const u = $('#ui').getBoundingClientRect(), s = u.width / 1080, rs = [...el.getClientRects()]; return rs.map(r => ({ x0: (r.left - u.left) / s, x1: (r.right - u.left) / s, y: (r.top + r.height / 2 - u.top) / s })); }
+function buildPaths() {
+  BIO = ['#b1', '#b2', '#b3', '#b4'].map(s => contentRect($(s + ' > span')));
+  // cursor keyframes in world space: [t, x, y]
+  const C = [[0, 930, 1580], [1.45, 930, 1580], [2.02, 566, 1000], [2.4, 566, 1000],
+    [2.95, ...W(640, 1150)], [3.45, ...W(1000, 178)], [3.9, ...W(1000, 178)],
+    [5.5, ...W(720, 1500)], [5.6, ...W(720, 1500)], [6.22, ...W(470, 470)], [7.3, ...W(470, 470)],
+    [7.75, ...W(96, 590)], [8.15, ...W(330, 590)], [8.55, ...W(560, 590)], [9.3, ...W(300, 735)], [10.4, ...W(300, 735)]];
+  const starts = [11.35, 12.0, 13.0, 13.62], ends = [11.9, 12.92, 13.5, 13.95];
+  BIO.forEach((lines, i) => {
+    const a = starts[i], b = ends[i];
+    if (i === 3) { const L = lines[0]; C.push([a, ...W(L.x0 + 30, L.y + 6)]); C.push([b, ...W((L.x0 + L.x1) / 2, L.y + 6)]); return; }
+    const per = (b - a) / lines.length;
+    lines.forEach((L, j) => { C.push([a + j * per + (j ? 0.06 : 0), ...W(L.x0 + 40, L.y + 8)]); C.push([a + (j + 1) * per - 0.02, ...W(Math.min(L.x1, 960) - 20, L.y + 8)]); });
+  });
+  C.push([14.25, ...W(121, 1262)], [14.55, ...W(321, 1262)], [14.95, ...W(178, 1760)], [15.35, ...W(539, 1760)], [15.75, ...W(900, 1760)], [16.4, ...W(900, 1760)]);
+  C.sort((p, q) => p[0] - q[0]);
+  cursorX = kf(C.map(([t, x]) => [t, x])); cursorY = kf(C.map(([t, , y]) => [t, y]));
+  // camera target keyframes [t, cx, cy, zoom] — the camera aims where the cursor goes
+  const Z = [[0, 540, 960, 1], [1.4, 540, 960, 1], [2.05, 545, 975, 1.07], [2.3, 545, 975, 1.07], [2.95, 540, 960, 1.0],
+    [3.05, 540, 960, 1.0], [3.5, ...W(830, 330), 1.5], [3.75, ...W(830, 330), 1.5], [4.15, ...W(540, 980), 1.28], [5.3, ...W(540, 940), 1.32],
+    [5.6, ...W(540, 760), 1.22], [6.25, ...W(470, 480), 1.55], [6.45, ...W(470, 480), 1.55], [7.0, 540, 960, 1.0], [7.25, 540, 960, 1.0],
+    [7.8, ...W(300, 520), 1.55], [8.15, ...W(380, 560), 1.62], [8.55, ...W(560, 560), 1.62], [9.3, ...W(330, 730), 2.05], [9.85, ...W(330, 730), 2.05],
+    [10.25, ...W(520, 400), 1.42], [10.95, ...W(520, 400), 1.42]];
+  C.filter(([t]) => t >= 11.3 && t <= 14.0).forEach(([t, x, y]) => Z.push([t, x, y, 1.95]));
+  Z.push([14.3, ...W(240, 1250), 1.6], [14.95, ...W(260, 1720), 1.5], [15.75, ...W(820, 1720), 1.5], [16.2, ...W(700, 1500), 1.3], [16.55, 540, 960, 1.0], [20, 540, 960, 1.0]);
+  Z.sort((p, q) => p[0] - q[0]);
+  const fx = kf(Z.map(z => [z[0], z[1]])), fy = kf(Z.map(z => [z[0], z[2]])), fz = kf(Z.map(z => [z[0], Math.log(z[3])]));
+  // bake: critically damped spring follow per axis (Apple: decompose X and Y), 240 Hz
+  const dt = 1 / 240, N = Math.ceil(VIDEO.duration / dt) + 2, w = 2 * Math.PI / 0.38;
+  const ax = new Float32Array(N), ay = new Float32Array(N), az = new Float32Array(N);
+  let x = fx(0), y = fy(0), z = fz(0), vx = 0, vy = 0, vz = 0;
+  for (let i = 0; i < N; i++) { const t = i * dt; ax[i] = x; ay[i] = y; az[i] = z;
+    const s = (p, v, g) => [v + (w * w * (g - p) - 2 * w * v) * dt];
+    [vx] = s(x, vx, fx(t)); [vy] = s(y, vy, fy(t)); [vz] = s(z, vz, fz(t)); x += vx * dt; y += vy * dt; z += vz * dt; }
+  camBake = t => { const f = clamp(t / dt, 0, N - 1.001), i = Math.floor(f), k = f - i; return [lerp(ax[i], ax[i + 1], k), lerp(ay[i], ay[i + 1], k), Math.exp(lerp(az[i], az[i + 1], k))]; };
+}
+
+// ── glows (end card ambience) ──
+{ const g = $('#glows').getContext('2d'); const blob = (x, y, r, c) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); };
+  blob(330, 620, 620, 'rgba(37,244,238,.20)'); blob(760, 820, 640, 'rgba(254,44,85,.16)'); }
+
+// ── end title letters ──
+{ const t = $('#endTitle'); [...'Abonne-toi.'].forEach(c => { const s = document.createElement('span'); s.textContent = c; t.appendChild(s); }); }
+
+// ── suggestion rows ──
+const SUG_TXT = (q, s) => `<svg class="ic" style="left:62px;top:36px" width="52" height="52" viewBox="0 0 52 52"><circle cx="22" cy="22" r="15" fill="none" stroke="#8A8B91" stroke-width="4.5"/><line x1="33" y1="33" x2="45" y2="45" stroke="#8A8B91" stroke-width="5" stroke-linecap="round"/></svg><div class="t nw"><b>${q}</b>${s.slice(q.length)}</div>`;
+const SUG_ACC = q => `<img src="assets/avatar.png" alt=""><div class="t nw" style="top:12px"><b>${q}</b>${'deno_z'.slice(q.length)}</div><div class="t2 nw">DENO · 169,7 K followers</div>`;
+function sugRows(q) {
+  if (!q) return ['', '', ''];
+  if (q.length < 3) return [SUG_TXT(q, 'deno digital'), SUG_TXT(q, 'deno ia'), SUG_TXT(q, 'deno_z')];
+  if (q.length < 5) return [SUG_ACC(q), SUG_TXT(q, 'deno digital'), SUG_TXT(q, 'deno ia')];
+  return [SUG_ACC(q), SUG_TXT(q, 'deno_z formation ia'), ''];
+}
+const sugCache = ['', '', ''];
+
+// ── seek(t) ──
+const st = (el, k, v) => { el.style[k] = v; };
+function seek(t) {
+  t = clamp(t, 0, VIDEO.duration - 1e-4);
+
+  // camera
+  const [cx, cy, cz] = camBake(t);
+  $('#world').style.transform = `translate(540px,960px) scale(${cz}) translate(${-cx}px,${-cy}px)`;
+
+  // intro title: words sharpen out of a blur, then dissolve
+  const wins = [0.12, 0.40, 0.58];
+  $$('#title .wd').forEach((w, i) => { const a = SP(t, wins[i], 0.55, 1), out = easeIn(seg(t, 1.12 + i * 0.03, 1.38 + i * 0.03));
+    w.style.opacity = clamp(a * 1.4) * (1 - out); w.style.filter = `blur(${(1 - a) * 18 + out * 14}px)`; w.style.transform = `translateY(${(1 - a) * 36 - out * 20}px) scale(${lerp(.94, 1, a) - out * 0.06})`; });
+  $('#title').style.visibility = t < 1.5 ? 'visible' : 'hidden';
+
+  // icon: materialise (blur + scale together), press, then hand over to the phone
+  const ia = SP(t, 1.22, 0.5, 0.82), ib = t < 2.10 ? 0 : (t < 2.22 ? easeOut(seg(t, 2.10, 2.15)) : 1 - SP(t, 2.22, 0.25, 0.7));
+  const iconS = lerp(.72, 1, ia) - 0.07 * ib + 0.012 * Math.sin(t * 2.4) * seg(t, 1.6, 2.0);
+  $('#iconWrap').style.opacity = clamp(ia * 1.6) * (1 - seg(t, 2.24, 2.34));
+  $('#icon').style.filter = `blur(${(1 - clamp(ia)) * 16}px)`;
+  $('#iconWrap').style.transform = `scale(${iconS})`;
+  $('#iconWrap').style.visibility = t < 2.4 ? 'visible' : 'hidden';
+
+  // phone: app-launch morph from the icon rect, then 3D tilt for the outro
+  const ph = $('#phone'), phS = $('#phoneShadow');
+  if (t < 2.22) { ph.style.display = phS.style.display = 'none'; }
+  else {
+    ph.style.display = phS.style.display = 'block';
+    const p = SP(t, 2.22, 0.55, 0.9), s0 = 300 / 816 * (1 - 0.07);
+    const sc = lerp(s0, 1, p), iv = Math.max(0, lerp(454, 0, p)), rr = lerp(66 / s0, 124, clamp(p));
+    const o = SP(t, T_OUT, 0.75, 0.9), fl = Math.sin((t - 17.4) * 1.7) * 7 * seg(t, 17.2, 17.8);
+    const tf = `translateY(${lerp(0, -340, o) + fl}px) rotateX(${lerp(0, 17, o)}deg) rotateY(${lerp(0, -13, o)}deg) rotateZ(${lerp(0, 1.5, o)}deg) scale(${sc * lerp(1, .57, o)})`;
+    ph.style.transform = phS.style.transform = tf;
+    ph.style.clipPath = p < 0.999 ? `inset(${iv}px 0px ${iv}px 0px round ${rr}px)` : 'none';
+    phS.style.opacity = seg(t, 2.5, 2.9);
+  }
+  // splash (black + note), sized to match the icon's note at the start of the morph
+  const sp = SP(t, 2.22, 0.55, 0.9), noteSz = lerp(560, 300, sp);
+  const sn = $('#splashNote'); sn.style.width = noteSz + 'px'; sn.style.height = noteSz * 1.1 + 'px'; sn.style.left = (540 - noteSz / 2) + 'px'; sn.style.top = (1170 - noteSz * 0.55) + 'px';
+  $('#splash').style.opacity = 1 - seg(t, 2.72, 2.95);
+  $('#splash').style.visibility = t < 2.95 ? 'visible' : 'hidden';
+
+  // pages: iOS push transitions (critically damped, response 0.42)
+  const p1 = SP(t, T_PUSH1, 0.42, 1), p2 = SP(t, T_PUSH2, 0.42, 1);
+  $('#pFeed').style.transform = `translateX(${-324 * p1}px)`; $('#feedDim').style.opacity = 0.35 * p1;
+  $('#pFeed').style.visibility = t < T_PUSH1 + 0.8 ? 'visible' : 'hidden';
+  $('#pSearch').style.transform = `translateX(${1080 * (1 - p1) - 324 * p2}px)`; $('#searchDim').style.opacity = 0.35 * p2;
+  $('#pSearch').style.visibility = t >= T_PUSH1 && t < T_PUSH2 + 0.8 ? 'visible' : 'hidden';
+  $('#pProfile').style.transform = `translateX(${1080 * (1 - p2)}px)`;
+  $('#pProfile').style.visibility = t >= T_PUSH2 ? 'visible' : 'hidden';
+  const dark = t < T_PUSH1 + 0.2 || t >= T_PUSH2 + 0.2;
+  $('#sb').style.color = dark ? '#fff' : '#111'; $('.sbf').style.fill = dark ? '#fff' : '#111'; $('.sbs').style.stroke = dark ? '#fff' : '#111';
+  $('#home').style.background = (t < T_PUSH1 + 0.2) ? 'rgba(255,255,255,.9)' : '#111';
+
+  // search: keyboard, typing, suggestions, results
+  const kbUp = SP(t, 3.72, 0.42, 1), kbDown = SP(t, T_RES, 0.38, 1);
+  $('#kbd').style.transform = `translateY(${850 * (1 - kbUp) + 850 * kbDown}px)`;
+  let n = 0; KEYS.forEach(([tk]) => { if (t >= tk) n++; });
+  const q = 'deno_z'.slice(0, n);
+  $('#fieldText').textContent = q || 'Rechercher'; $('#fieldText').style.color = q ? '#161823' : '#A1A2A7';
+  const ftw = q ? $('#fieldText').offsetWidth : 0;
+  $('#caret').style.left = (92 + ftw + 4) + 'px';
+  $('#caret').style.opacity = (t > 3.9 && t < T_RES) ? (Math.floor((t - 3.9) * 2.2) % 2 === 0 || (t > 4.15 && t < 5.25) ? 1 : 0) : 0;
+  const rows = t < T_RES ? sugRows(q) : ['', '', ''];
+  const lastKey = KEYS.filter(([tk]) => t >= tk).pop(), rowsFade = lastKey ? easeOut(seg(t, lastKey[0], lastKey[0] + 0.14)) : 1;
+  rows.forEach((h, i) => { const el = $('#sg' + i); if (sugCache[i] !== h) { el.innerHTML = h; sugCache[i] = h; } el.style.opacity = rowsFade; el.style.transform = `translateY(${(1 - rowsFade) * 10}px)`; });
+  // key balloons
+  const bl = $('#balloon'); bl.style.opacity = 0;
+  Object.values(KB).forEach(k => k.el.style.filter = '');
+  KEYS.forEach(([tk, c]) => { if (t >= tk - 0.01 && t < tk + 0.13) { const key = KB[c === '_' ? '123' : c]; if (c === '_') { key.el.style.filter = 'brightness(.8)'; return; }
+    bl.style.opacity = 1; bl.textContent = c; bl.style.left = (key.x + key.w / 2 - 75) + 'px'; bl.style.top = (key.y - 112) + 'px'; } });
+  if (t >= T_GO - 0.01 && t < T_GO + 0.14) KB.go.el.style.filter = 'brightness(.82)';
+  // results stagger in (one entrance per group, varied by importance)
+  const rTab = easeOut(seg(t, T_RES + 0.04, T_RES + 0.3)), rCard = SP(t, T_RES + 0.08, 0.45, 1), rVid = SP(t, T_RES + 0.2, 0.5, 1);
+  $('#res').style.visibility = t >= T_RES ? 'visible' : 'hidden';
+  $('#tabs').style.opacity = rTab;
+  $('#card').style.opacity = clamp(rCard * 1.3); $('#card').style.transform = `translateY(${(1 - rCard) * 40}px)`;
+  ['#vidsLbl', '#vt1', '#vt2'].forEach(s => { $(s).style.opacity = clamp(rVid * 1.3); $(s).style.transform = `translateY(${(1 - rVid) * 60}px)`; });
+  $('#cardBg').style.opacity = bell(t, 6.28, 6.31, 6.5, 6.7);
+  $('#resAv').style.opacity = t >= T_PUSH2 ? 0 : 1;
+
+  // shared avatar flight (results → profile)
+  const fa = SP(t, T_PUSH2, 0.48, 1), fly = $('#flyAv');
+  if (t >= T_PUSH2 && t < 7.05) { const d = lerp(170, 250, fa), x = lerp(24 + 36 + 85, 748 + 7 + 125, fa), y = lerp(368 + 13 + 85, 316 + 7 + 125, fa) - Math.sin(Math.PI * fa) * 70;
+    fly.style.opacity = 1; fly.style.width = fly.style.height = d + 'px'; fly.style.left = (x - d / 2) + 'px'; fly.style.top = (y - d / 2) + 'px'; } else fly.style.opacity = 0;
+  $('#pAv').style.opacity = t >= 7.05 ? 1 : 0;
+
+  // profile: counts, note bubble
+  const cnt = (a, b) => easeOut(seg(t, a, b));
+  $('#s1').textContent = Math.round(52 * cnt(7.0, 7.8));
+  $('#s2').textContent = (169.7 * cnt(7.06, 7.95)).toFixed(1).replace('.', ',') + ' K';
+  $('#s3').textContent = (686.8 * cnt(7.12, 8.05)).toFixed(1).replace('.', ',') + ' K';
+  const nb = SP(t, 7.15, 0.5, 0.72); $('#note').style.transform = `scale(${nb})`; $('#note').style.opacity = clamp(nb * 2);
+  $$('.st').forEach((e, i) => { const h = bell(t, [7.6, 8.0, 8.4][i], [7.75, 8.15, 8.55][i], [7.95, 8.35, 8.8][i], [8.15, 8.55, 9.0][i]); e.style.transform = `scale(${1 + 0.06 * h})`; e.style.transformOrigin = '30% 50%'; });
+
+  // follow: press on pointer-down, morph on release
+  const fb = $('#follow');
+  let bs = 1; if (t >= T_FOLLOW && t < T_REL) bs = 1 - 0.045 * easeOut(seg(t, T_FOLLOW, T_FOLLOW + 0.05)); else if (t >= T_REL) bs = 0.955 + 0.045 * spring(t - T_REL, 22, 0.55);
+  const m = SP(t, T_REL, 0.32, 1);
+  fb.style.transform = `scale(${bs})`; fb.style.background = mixc('#FE2C55', '#F1F1F2', m);
+  $('#fA').style.opacity = 1 - m; $('#fA').style.filter = `blur(${m * 8}px)`; $('#fA').style.color = '#fff';
+  $('#fB').style.opacity = m; $('#fB').style.filter = `blur(${(1 - m) * 8}px)`; $('#fB').style.color = '#161823';
+  $('#fCheck').style.strokeDashoffset = 30 * (1 - easeOut(seg(t, 9.9, 10.15)));
+  $('#bPlus').style.opacity = 1 - seg(t, 9.8, 9.92); $('#bPlus').style.transform = `rotate(${90 * easeOut(seg(t, 9.8, 10.0))}deg)`; $('#bPlus').style.transformOrigin = '18px 18px';
+  $('#bCheck').style.opacity = seg(t, 9.9, 10.02);
+  const bg = 1 - SP(t, 10.6, 0.35, 1); $('#badge').style.transform = `scale(${bg})`;
+
+  // Dynamic Island: expands with a little bounce, collapses critically damped
+  const e = Math.max(0, SP(t, T_ISL, 0.5, 0.78) - SP(t, T_ISLX, 0.42, 1));
+  const iw = lerp(330, 1000, e), ih = lerp(92, 190, e), il = $('#island');
+  il.style.left = (540 - iw / 2) + 'px'; il.style.top = lerp(30, 24, e) + 'px'; il.style.width = iw + 'px'; il.style.height = ih + 'px'; il.style.borderRadius = lerp(46, 72, e) + 'px';
+  il.style.visibility = t < 2.6 ? 'hidden' : 'visible';
+  const ic = clamp((e - 0.55) / 0.4); $('#islandIn').style.opacity = ic; $('#islandIn').style.transform = `translate(${(iw - 1000) / 2}px, ${(ih - 190) / 2}px) scale(${lerp(.85, 1, ic)})`;
+  $('#iCheck').style.strokeDashoffset = 36 * (1 - easeOut(seg(t, 10.15, 10.4)));
+
+  // bio: lyrics-style focus that follows the cursor
+  const F = ease(seg(t, 11.2, 11.4)) * (1 - ease(seg(t, 14.1, 14.35)));
+  const starts = [11.35, 12.0, 13.0, 13.62], ends = [11.9, 12.92, 13.5, 13.95];
+  ['#b1', '#b2', '#b3', '#b4'].forEach((s, i) => { const a = bell(t, starts[i] - 0.15, starts[i] + 0.05, ends[i] + 0.02, ends[i] + 0.2);
+    const el = $(s); el.style.opacity = lerp(1, 0.2 + 0.8 * a, F); el.style.filter = `blur(${(1 - a) * F * 1.6}px)`; });
+  $('#b4 .pill').style.opacity = bell(t, 13.7, 13.85, 14.05, 14.3);
+  // highlights + grid hover lift
+  [['#hl1', 14.25], ['#hl2', 14.55]].forEach(([s, c]) => { const h = bell(t, c - 0.2, c, c + 0.12, c + 0.35); $(s).style.transform = `scale(${1 + 0.07 * h})`; });
+  [['#g1', 14.95], ['#g2', 15.35], ['#g3', 15.75]].forEach(([s, c]) => { const h = bell(t, c - 0.22, c, c + 0.12, c + 0.36); $(s).style.transform = `scale(${1 + 0.05 * h})`; $(s).style.zIndex = h > 0.01 ? 2 : 1; $(s).style.boxShadow = `0 ${18 * h}px ${40 * h}px rgba(0,0,0,${0.3 * h})`; });
+
+  // cursor
+  const cur = $('#cursor'), cxw = cursorX(t), cyw = cursorY(t);
+  let cop = seg(t, 1.45, 1.6) * (1 - seg(t, 2.25, 2.38)) + seg(t, 2.98, 3.12) * (1 - seg(t, 3.66, 3.8)) + seg(t, 5.55, 5.7) * (1 - seg(t, 16.05, 16.3));
+  let press = 0; PRESSES.forEach(([a, b]) => { if (t >= a && t < b) press = easeOut(seg(t, a, a + 0.04)); else if (t >= b && t < b + 0.3) press = 1 - SP(t, b, 0.22, 1); });
+  cur.style.opacity = clamp(cop); cur.style.transform = `translate(${cxw - 5}px,${cyw - 5}px) scale(${1 - 0.18 * press})`;
+  PRESSES.forEach(([a], i) => { const r = $('#r' + i), u = seg(t, a, a + 0.5); r.style.opacity = u > 0 && u < 1 ? (1 - u) * 0.9 : 0; r.style.transform = `translate(${cursorX(a)}px,${cursorY(a)}px) scale(${lerp(0.2, 1.2, easeOut(u))})`; });
+
+  // end card
+  $('#glows').style.opacity = 0.9 * seg(t, 16.4, 17.4);
+  $$('#endTitle span').forEach((s, i) => { const a = SP(t, 16.95 + i * 0.035 + (i > 6 ? 0.04 : 0), 0.5, 1); s.style.opacity = clamp(a * 1.3); s.style.filter = `blur(${(1 - a) * 16}px)`; s.style.transform = `translateY(${(1 - a) * 34}px)`; });
+  const pg = SP(t, 17.45, 0.55, 0.8), pw = lerp(132, 660, clamp(pg, 0, 1.08)); const pill = $('#endPill');
+  pill.style.width = pw + 'px'; pill.style.left = (540 - pw / 2) + 'px'; pill.style.opacity = clamp(SP(t, 17.35, 0.3, 1) * 1.5); pill.style.transform = `scale(${lerp(.6, 1, SP(t, 17.35, 0.35, 0.85))})`;
+  $('#endPillIn').style.opacity = seg(t, 17.6, 17.85); $('#endPillIn').style.transform = `translateX(${(pw - 660) / 2}px)`;
+  const es = SP(t, 18.0, 0.55, 1); $('#endSub').style.opacity = es; $('#endSub').style.filter = `blur(${(1 - es) * 12}px)`;
+}
+
+// ── init: wait for fonts + images, measure, bake, then expose seek ──
+function fit() { if (RENDER) return; const s = Math.min(innerWidth / 1080, (innerHeight - 56) / 1920); $('#stage').style.transform = `scale(${s})`; $('#stage').style.left = (innerWidth - 1080 * s) / 2 + 'px'; }
+addEventListener('resize', fit); fit();
+(async () => {
+  await document.fonts.ready; await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  $('#pProfile').style.visibility = 'visible'; $('#pProfile').style.transform = 'none';
+  buildPaths();
+  window.seek = seek; seek(0);
+  if (!RENDER) { let playing = false, t0 = 0, off = 0; const now = () => playing ? (off + (performance.now() - t0) / 1000) % 20 : off;
+    $('#pp').onclick = () => { if (playing) { off = now(); playing = false; } else { t0 = performance.now(); playing = true; } $('#pp').textContent = playing ? '❚❚ Pause' : '▶ Lecture'; };
+    $('#scrub').oninput = e => { off = +e.target.value; t0 = performance.now(); };
+    (function loop() { const t = now(); seek(t); $('#scrub').value = t; $('#tl').textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); })(); }
+})();
+</script>
+</body>
+</html>

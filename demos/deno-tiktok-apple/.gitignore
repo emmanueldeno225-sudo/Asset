@@ -1,0 +1,10 @@
+.sound-effects/
+sound-effects-cache/
+check.png
+render.log
+*_seg*.mp4
+*_segs.txt
+*_silent.mp4
+*.pcm
+sound-out/sound-effects-cache/
+sound-out/mix_raw.wav

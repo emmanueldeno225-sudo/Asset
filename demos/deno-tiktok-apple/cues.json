@@ -1,0 +1,153 @@
+[
+ {
+  "t": 0.12,
+  "type": "movement",
+  "desc": "titre sort du flou"
+ },
+ {
+  "t": 1.22,
+  "type": "appear",
+  "desc": "icône TikTok se matérialise"
+ },
+ {
+  "t": 2.1,
+  "type": "click",
+  "desc": "appui sur l'icône"
+ },
+ {
+  "t": 2.22,
+  "type": "scene_cut",
+  "desc": "ouverture de l'app (icône → iPhone)"
+ },
+ {
+  "t": 3.5,
+  "type": "click",
+  "desc": "clic loupe"
+ },
+ {
+  "t": 3.58,
+  "type": "movement",
+  "desc": "push page Recherche"
+ },
+ {
+  "t": 4.22,
+  "type": "hover_or_small_ui",
+  "desc": "touche d"
+ },
+ {
+  "t": 4.4,
+  "type": "hover_or_small_ui",
+  "desc": "touche e"
+ },
+ {
+  "t": 4.56,
+  "type": "hover_or_small_ui",
+  "desc": "touche n"
+ },
+ {
+  "t": 4.75,
+  "type": "hover_or_small_ui",
+  "desc": "touche o"
+ },
+ {
+  "t": 4.97,
+  "type": "hover_or_small_ui",
+  "desc": "touche _"
+ },
+ {
+  "t": 5.14,
+  "type": "hover_or_small_ui",
+  "desc": "touche z"
+ },
+ {
+  "t": 5.36,
+  "type": "click",
+  "desc": "touche rechercher"
+ },
+ {
+  "t": 5.45,
+  "type": "appear",
+  "desc": "résultats Utilisateurs"
+ },
+ {
+  "t": 6.3,
+  "type": "click",
+  "desc": "clic sur le compte"
+ },
+ {
+  "t": 6.45,
+  "type": "movement",
+  "desc": "push profil + avatar qui vole"
+ },
+ {
+  "t": 7.15,
+  "type": "appear",
+  "desc": "bulle Thé ou café ?"
+ },
+ {
+  "t": 9.62,
+  "type": "click",
+  "desc": "appui Suivre"
+ },
+ {
+  "t": 9.78,
+  "type": "success",
+  "desc": "Suivre → Suivi"
+ },
+ {
+  "t": 9.95,
+  "type": "success",
+  "desc": "Dynamic Island Tu suis DENO"
+ },
+ {
+  "t": 12.0,
+  "type": "hover_or_small_ui",
+  "desc": "bio ligne 2"
+ },
+ {
+  "t": 13.0,
+  "type": "hover_or_small_ui",
+  "desc": "bio ligne 3"
+ },
+ {
+  "t": 13.62,
+  "type": "hover_or_small_ui",
+  "desc": "survol du lien"
+ },
+ {
+  "t": 14.95,
+  "type": "hover_or_small_ui",
+  "desc": "survol vidéo 1"
+ },
+ {
+  "t": 15.35,
+  "type": "hover_or_small_ui",
+  "desc": "survol vidéo 2"
+ },
+ {
+  "t": 15.75,
+  "type": "hover_or_small_ui",
+  "desc": "survol vidéo 3"
+ },
+ {
+  "t": 16.35,
+  "type": "movement",
+  "desc": "l'iPhone bascule et recule"
+ },
+ {
+  "t": 16.62,
+  "type": "build_up",
+  "desc": "montée vers la carte de fin",
+  "dur": 0.83
+ },
+ {
+  "t": 17.45,
+  "type": "reveal",
+  "desc": "pilule @deno_z"
+ },
+ {
+  "t": 18.0,
+  "type": "success",
+  "desc": "sous-titre"
+ }
+]
