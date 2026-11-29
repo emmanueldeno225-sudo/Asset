@@ -8,3 +8,6 @@ render.log
 *.pcm
 sound-out/sound-effects-cache/
 sound-out/mix_raw.wav
+sound-out/*
+!sound-out/SOUND.md
+!sound-out/CREDITS.txt
