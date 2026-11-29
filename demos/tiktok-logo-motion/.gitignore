@@ -1,0 +1,7 @@
+check.png
+draft*.mp4
+*_seg*.mp4
+*_segs.txt
+*.pcm
+render.log
+*_silent.mp4

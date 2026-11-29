@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo TikTok, étude de motion design</title>
+<style>
+@font-face { font-family: 'Archivo Black'; src: url(data:font/woff2;base64,__ARCHIVO__) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(data:font/woff2;base64,__SERIF__) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; src: url(data:font/woff2;base64,__MONO__) format('woff2'); font-weight: 500; }
+
+:root { --ink: #08080C; --cyan: #25F4EE; --red: #FE2C55; --white: #FFFFFF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; height: 100%; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); transform-origin: 0 0; }
+.abs { position: absolute; left: 0; top: 0; }
+.full { position: absolute; inset: 0; }
+.nw { white-space: nowrap; }
+#bg { background: var(--ink); }
+#cam { width: 1080px; height: 1920px; transform-origin: 0 0; }
+.scene { visibility: hidden; }
+
+/* S1 — spark */
+#grid { background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 90px 90px; background-position: 0 0; }
+#dot { left: 528px; top: 948px; width: 24px; height: 24px; border-radius: 50%; background: var(--cyan); }
+#line { left: 537px; top: 310px; width: 6px; height: 1300px; background: var(--cyan); transform-origin: 50% 50%; }
+#s1label { left: 566px; top: 318px; font: 500 22px 'JetBrains Mono', monospace; color: rgba(255,255,255,.75); letter-spacing: .08em; }
+#flood { background: var(--cyan); transform-origin: 50% 50%; visibility: hidden; }
+
+/* S2 — kinetic type */
+.wordbox { position: absolute; left: 0; width: 1080px; text-align: center; }
+.word { font-family: 'Archivo Black', sans-serif; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.m { display: inline-block; overflow: hidden; padding-top: .26em; margin-top: -.26em; padding-bottom: .04em; vertical-align: bottom; }
+.l { display: inline-block; }
+.kicker { font: 500 24px 'JetBrains Mono', monospace; letter-spacing: .22em; text-transform: uppercase; }
+.serif { font-family: 'Instrument Serif', serif; font-style: italic; }
+#w1 .word { font-size: 300px; color: var(--ink); }
+#w2 .word { font-size: 196px; color: var(--white); }
+#w3 .word { font-size: 148px; color: var(--white); text-shadow: -7px -7px 0 var(--cyan), 7px 7px 0 var(--red); }
+.pattern { position: absolute; left: -400px; font-family: 'Archivo Black', sans-serif; font-size: 196px; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.32); white-space: nowrap; }
+.vf { position: absolute; width: 70px; height: 70px; border-color: rgba(255,255,255,.85); border-style: solid; border-width: 0; }
+
+/* S3 — particles */
+#pwrap { width: 1080px; height: 1920px; transform-origin: 540px 940px; }
+#pc { width: 1080px; height: 1920px; }
+#s3text { top: 1480px; width: 1080px; text-align: center; font-size: 120px; color: var(--white); }
+
+/* S4/S5 — logo */
+#glow { width: 1080px; height: 1920px; }
+#logoWrap { left: 264px; top: 597px; width: 552px; height: 607px; perspective: 1500px; }
+#logo3d { width: 552px; height: 607px; transform-style: preserve-3d; }
+.ly { position: absolute; left: 0; top: 0; width: 552px; height: 607px; overflow: visible; }
+#wordmark { top: 1150px; width: 1080px; text-align: center; }
+#wordmark .word { font-size: 176px; color: var(--white); text-shadow: -6px -6px 0 var(--cyan), 6px 6px 0 var(--red); letter-spacing: -.03em; }
+#tagline { top: 1388px; width: 1080px; text-align: center; font-size: 84px; color: rgba(255,255,255,.92); }
+#rule { left: 290px; top: 1530px; width: 500px; height: 2px; background: rgba(255,255,255,.55); transform-origin: 50% 50%; }
+#typed { top: 1572px; width: 1080px; text-align: center; font: 500 26px 'JetBrains Mono', monospace; letter-spacing: .3em; color: rgba(255,255,255,.8); }
+
+/* texture + HUD */
+#vignette { background: radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+#grain { opacity: .07; mix-blend-mode: overlay; background-size: 256px 256px; pointer-events: none; }
+#hud { font: 500 22px 'JetBrains Mono', monospace; color: #fff; opacity: .55; letter-spacing: .12em; pointer-events: none; }
+.br { position: absolute; width: 56px; height: 56px; border: 0 solid #fff; }
+#hudScene { right: 96px; top: 92px; left: auto; }
+#hudTop { left: 96px; top: 92px; }
+#hudCat { left: 96px; bottom: 92px; top: auto; }
+#hudTc { right: 96px; bottom: 92px; left: auto; top: auto; }
+#rec { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--red); margin-right: 12px; vertical-align: 1px; }
+
+/* preview controls */
+#ui { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; display: flex; gap: 12px; align-items: center; background: rgba(10,10,14,.9); color: #fff; font: 13px system-ui, sans-serif; }
+#ui button { background: #fff; color: #000; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+#ui input { flex: 1; }
+.render #ui { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="full"></div>
+
+  <!-- S4/S5 background glow (behind everything that moves) -->
+  <canvas id="glow" class="abs" width="1080" height="1920"></canvas>
+
+  <!-- S3 particles: outside the camera, with their own 3D camera -->
+  <div id="pwrap" class="abs"><canvas id="pc" width="1080" height="1920"></canvas></div>
+
+  <div id="cam" class="abs">
+    <!-- S1 -->
+    <div id="s1" class="scene full">
+      <div id="grid" class="full"></div>
+      <div id="line" class="abs"></div>
+      <div id="dot" class="abs"></div>
+      <div id="s1label" class="abs nw">tiktok / logo motion — 2026</div>
+    </div>
+    <div id="flood" class="full"></div>
+
+    <!-- S2a CRÉE -->
+    <div id="w1" class="scene full">
+      <div class="wordbox kicker" style="top:690px;color:rgba(8,8,12,.7)">01 — création</div>
+      <div class="wordbox" style="top:780px"><div class="word" data-split>CRÉE</div></div>
+      <div class="wordbox serif" style="top:1110px;font-size:96px;color:var(--ink)">ton idée.</div>
+    </div>
+    <!-- S2b PARTAGE -->
+    <div id="w2" class="scene full">
+      <div class="pattern p" style="top:170px">PARTAGE PARTAGE PARTAGE PARTAGE</div>
+      <div class="pattern p" style="top:410px">PARTAGE PARTAGE PARTAGE PARTAGE</div>
+      <div class="pattern p" style="top:650px">PARTAGE PARTAGE PARTAGE PARTAGE</div>
+      <div class="pattern p" style="top:1130px">PARTAGE PARTAGE PARTAGE PARTAGE</div>
+      <div class="pattern p" style="top:1370px">PARTAGE PARTAGE PARTAGE PARTAGE</div>
+      <div class="pattern p" style="top:1610px">PARTAGE PARTAGE PARTAGE PARTAGE</div>
+      <div class="wordbox kicker" style="top:760px;color:rgba(255,255,255,.8)">02 — partage</div>
+      <div class="wordbox" style="top:840px"><div class="word" data-split>PARTAGE</div></div>
+      <div class="wordbox serif" style="top:1060px;font-size:96px;color:#fff">ton moment.</div>
+    </div>
+    <!-- S2c DÉCOUVRE -->
+    <div id="w3" class="scene full">
+      <div id="vfbox" class="full">
+        <div class="vf" style="left:110px;top:700px;border-top-width:4px;border-left-width:4px"></div>
+        <div class="vf" style="right:110px;top:700px;border-top-width:4px;border-right-width:4px"></div>
+        <div class="vf" style="left:110px;top:1150px;border-bottom-width:4px;border-left-width:4px"></div>
+        <div class="vf" style="right:110px;top:1150px;border-bottom-width:4px;border-right-width:4px"></div>
+        <div class="abs kicker nw" style="left:120px;top:1240px;font-size:20px;color:rgba(255,255,255,.7)">1080 × 1920 · 60 i/s</div>
+        <div class="wordbox kicker" style="top:770px;color:rgba(255,255,255,.8)">03 — découverte</div>
+        <div class="wordbox serif" style="top:1040px;font-size:96px;color:#fff">ton monde.</div>
+      </div>
+      <div class="wordbox" style="top:860px"><div class="word" id="w3word" data-split>DÉCOUVRE</div></div>
+    </div>
+
+    <!-- S3 text -->
+    <div id="s3" class="scene full">
+      <div id="s3text" class="abs serif nw">pour toi.</div>
+    </div>
+
+    <!-- S4/S5 logo -->
+    <div id="s4" class="scene full">
+      <div id="logoWrap" class="abs">
+        <div id="logo3d">
+          <svg class="ly c" viewBox="0 0 120 132"><path class="np" stroke="#25F4EE"/></svg>
+          <svg class="ly r" viewBox="0 0 120 132"><path class="np" stroke="#FE2C55"/></svg>
+          <svg class="ly w" viewBox="0 0 120 132"><path class="np" stroke="#FFFFFF"/></svg>
+        </div>
+      </div>
+      <div id="wordmark" class="abs"><div class="word" data-split>TikTok</div></div>
+      <div id="tagline" class="abs serif nw">make your day</div>
+      <div id="rule" class="abs"></div>
+      <div id="typed" class="abs nw"></div>
+    </div>
+  </div>
+
+  <div id="vignette" class="full"></div>
+  <div id="grain" class="full"></div>
+
+  <div id="hud" class="full">
+    <div class="br" style="left:48px;top:48px;border-top-width:3px;border-left-width:3px"></div>
+    <div class="br" style="right:48px;top:48px;border-top-width:3px;border-right-width:3px"></div>
+    <div class="br" style="left:48px;bottom:48px;border-bottom-width:3px;border-left-width:3px"></div>
+    <div class="br" style="right:48px;bottom:48px;border-bottom-width:3px;border-right-width:3px"></div>
+    <div id="hudTop" class="abs nw">MOTION STUDY</div>
+    <div id="hudScene" class="abs nw">SCENE 01 / 05</div>
+    <div id="hudCat" class="abs nw">SPARK</div>
+    <div id="hudTc" class="abs nw"><span id="rec"></span><span id="tc">00:00</span></div>
+  </div>
+</div>
+
+<div id="ui">
+  <button id="pp">▶ Lecture</button>
+  <input id="scrub" type="range" min="0" max="20" step="0.001" value="0">
+  <span id="tlabel">0.00 s</span>
+</div>
+
+<script>__GSAP__</script>
+<script>
+/* ───────────────────────── BEAT SHEET (120 BPM, 1 temps = 0,5 s, 20 s) ─────────────────────────
+  t      scène / action                                                     son
+  0.00   S1 SPARK  point cyan apparaît (ressort)                             blip 880
+  0.50   pulsation du point                                                   blip 1320
+  1.00   pulsation                                                            blip + riser démarre
+  1.50   le point s'étire en ligne verticale + label mono                     glide montant
+  1.75   la ligne ondule une fois
+  2.00   la ligne s'élargit → inondation cyan plein écran (objet de transition) whoosh
+  2.50   S2 KINETIC  « CRÉE » encre sur cyan, lettres masquées 1/16           impact + kick/clap/basse
+  3.50   coupe sur le temps : « PARTAGE » blanc sur rouge, motif outline      blip
+  4.50   coupe sur le temps : « DÉCOUVRE » sur noir, viseur + décalage RGB    blip
+  5.00   glitch des ombres cyan/rouge                                         tick
+  5.50   travelling avant DANS le « O » (la caméra traverse la lettre)        drums coupent, whoosh long
+  6.50   S3 PARTICULES  le O libère un tourbillon de particules              pad Am–F–C–G, kick demi-temps
+  7.50   « pour toi. »                                                        —
+  9.00   les particules convergent vers la forme de la note (décalé, organique) riser 9.5→11.5, roulement
+  11.50  S4 LOGO  les particules deviennent le logo (fondu enchaîné)          IMPACT, kit complet
+  12.00  les 3 couches se séparent en profondeur, orbite caméra −55°          whoosh
+  13.00  orbite vers +40°                                                     whoosh
+  13.75  les couches se referment (expo.in)                                   whoosh court
+  14.00  SLAM : logo à plat, punch-in caméra + secousse                       GROS IMPACT
+  14.50/15.00/15.50  glitch RGB sur le temps                                  blips carrés
+  16.00  S5 END CARD  le logo monte, wordmark « TikTok » lettre à lettre      whoosh + kick, ring
+  16.85  « make your day »                                                    —
+  17.20  filet qui se trace                                                   —
+  17.50  ligne mono tapée lettre à lettre                                     ticks
+  18.60–20.00  tenue, léger push                                              pad + ring-out
+──────────────────────────────────────────────────────────────────────────────────────────────── */
+
+window.VIDEO = { w: 1080, h: 1920, duration: 20 };
+const RENDER = location.search.includes('render');
+if (RENDER) document.documentElement.classList.add('render');
+
+// ── helpers (from explainer-high-energy) ──
+function spring(t, w = 14, z = 0.82) {
+  if (t <= 0) return 0;
+  if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t);
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+}
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeIn = x => (x = clamp(x), x * x * x * x);           // expo-ish in
+const easeOut = x => (x = clamp(x), 1 - Math.pow(1 - x, 3));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const kf = keys => t => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) { const [a, va] = keys[i - 1], [b, vb, e = ease] = keys[i]; if (t <= b) return lerp(va, vb, e((t - a) / (b - a))); } return keys[keys.length - 1][1]; };
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// ── the note glyph (drawn, then used by both the SVG layers and the particle targets) ──
+const NOTE = 'M40 76 A24 24 0 1 0 64 100 V8 C70 30 86 42 104 42';
+const NOTE_W = 18, LOGO = { x: 264, y: 597, s: 4.6 }, OFF = 9;
+$$('.np').forEach(p => { p.setAttribute('d', NOTE); p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', NOTE_W); p.setAttribute('stroke-linecap', 'butt'); p.setAttribute('stroke-linejoin', 'bevel'); });
+
+// ── split words into masked letters ──
+$$('[data-split]').forEach(el => {
+  const txt = el.textContent; el.textContent = '';
+  [...txt].forEach((ch, i) => {
+    const m = document.createElement('span'); m.className = 'm';
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = ch;
+    if (el.id === 'w3word' && ch === 'O') { m.id = 'Omask'; const b = document.createElement('span'); b.id = 'Obase'; b.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; l.appendChild(b); }
+    m.appendChild(l); el.appendChild(m);
+  });
+});
+
+// ── grain tiles (seeded) ──
+const grainTiles = [];
+{ const r = rng(7); for (let k = 0; k < 4; k++) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); grainTiles.push(`url(${c.toDataURL()})`); } }
+
+// ── glow background for the logo scenes (drawn once) ──
+{ const g = $('#glow').getContext('2d');
+  const blob = (x, y, r, col) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); };
+  blob(300, 700, 700, 'rgba(37,244,238,.16)'); blob(800, 1200, 750, 'rgba(254,44,85,.16)'); }
+
+// ── particles: targets sampled from the rasterised note ──
+const N = 2600, P = [];
+{ const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
+  g.translate(LOGO.x, LOGO.y); g.scale(LOGO.s, LOGO.s); g.lineWidth = NOTE_W; g.lineCap = 'butt'; g.lineJoin = 'bevel'; g.strokeStyle = '#fff'; g.stroke(new Path2D(NOTE));
+  const d = g.getImageData(0, 0, 1080, 1920).data, inside = [];
+  for (let y = 0; y < 1920; y += 3) for (let x = 0; x < 1080; x += 3) if (d[(y * 1080 + x) * 4 + 3] > 128) inside.push([x, y]);
+  const r = rng(42);
+  for (let i = 0; i < N; i++) {
+    const kind = r() < .44 ? 0 : (r() < .8 ? 1 : 2);             // 0 cyan, 1 red, 2 white
+    const [tx, ty] = inside[Math.floor(r() * inside.length)];
+    const o = kind === 0 ? -OFF : kind === 1 ? OFF : 0;
+    P.push({ kind, tx: tx + o, ty: ty + o, rad: 60 + 520 * Math.sqrt(r()), a0: r() * Math.PI * 2, w: (0.35 + r() * 0.9) * (r() < .82 ? 1 : -1), ph: r() * 6.28, sz: 2.2 + r() * 3.2, d: 0.9 * r() * r(), e: 0.6 + r() * 0.5 });
+  }
+}
+const PCOL = ['37,244,238', '254,44,85', '255,255,255'];
+const pctx = $('#pc').getContext('2d');
+function particlePos(p, t) {
+  const em = spring(t - 5.95, 5.5, 0.9);                         // emergence from the centre
+  const a = p.a0 + p.w * (t - 6) + 0.35 * Math.sin(t * 0.8 + p.ph);
+  const rr = p.rad * em * (1 + 0.08 * Math.sin(t * 1.7 + p.ph));
+  const sx = 540 + Math.cos(a) * rr, sy = 940 + Math.sin(a) * rr * 0.92;
+  const k = ease(seg(t, 9.0 + p.d, 9.0 + p.d + 1.4 * p.e));        // non-uniform convergence
+  return [lerp(sx, p.tx, k), lerp(sy, p.ty, k), k];
+}
+function drawParticles(t) {
+  pctx.clearRect(0, 0, 1080, 1920);
+  const vis = seg(t, 5.95, 6.15) * (1 - seg(t, 11.45, 11.75));
+  if (vis <= 0) return;
+  pctx.globalCompositeOperation = 'lighter';
+  pctx.lineCap = 'round';
+  for (const p of P) {
+    const [x, y, k] = particlePos(p, t), [x0, y0] = particlePos(p, t - 0.035);
+    const al = vis * (0.55 + 0.45 * k);
+    pctx.strokeStyle = `rgba(${PCOL[p.kind]},${al})`;
+    pctx.lineWidth = p.sz * (1 - 0.35 * k) + 0.8 * k;
+    pctx.beginPath(); pctx.moveTo(x0, y0); pctx.lineTo(x + 0.01, y); pctx.stroke();
+  }
+  pctx.globalCompositeOperation = 'source-over';
+}
+
+// ── GSAP master timeline (paused, seeked frame by frame) ──
+gsap.defaults({ overwrite: false });
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+tl.addLabel('spark', 0).addLabel('create', 2.5).addLabel('share', 3.5).addLabel('discover', 4.5)
+  .addLabel('dive', 5.5).addLabel('particles', 6.5).addLabel('logo', 11.5).addLabel('slam', 14).addLabel('end', 16);
+
+// scene visibility is handled in seek() (zero-duration sets at t=0 are not replayed reliably)
+const VIS = [['#s1', 0, 2.5], ['#flood', 2.0, 2.5], ['#w1', 2.5, 3.5], ['#w2', 3.5, 4.5], ['#w3', 4.5, 6.5], ['#s3', 6.5, 11.5], ['#s4', 11.45, 99]];
+const BGS = [[0, '#08080C'], [2.5, '#25F4EE'], [3.5, '#FE2C55'], [4.5, '#08080C']];
+gsap.set('.ly.c', { x: -OFF, y: -OFF }); gsap.set('.ly.r', { x: OFF, y: OFF });
+
+// S1 — spark → line → flood (one object carries the eye)
+tl.fromTo('#dot', { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(3)' }, 0)
+  .fromTo('#dot', { scale: 1.9 }, { scale: 1, duration: .35, ease: 'power2.out', immediateRender: false }, .5)
+  .fromTo('#dot', { scale: 2.3 }, { scale: 1, duration: .35, ease: 'power2.out', immediateRender: false }, 1.0)
+  .to('#dot', { scaleY: 6, scaleX: .25, opacity: 0, duration: .18, ease: 'power2.in' }, 1.5)
+  .fromTo('#line', { scaleY: 0 }, { scaleY: 1, duration: .5, ease: 'expo.out' }, 1.52)
+  .fromTo('#s1label', { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: .3 }, 1.68)
+  .to('#line', { keyframes: [{ skewX: 9, duration: .07 }, { skewX: -6, duration: .07 }, { skewX: 3, duration: .06 }, { skewX: 0, duration: .06 }], ease: 'sine.inOut' }, 1.75)
+  .to('#s1label', { opacity: 0, duration: .12, ease: 'power2.in' }, 1.95)
+  .set('#line', { opacity: 0 }, 2.0)
+  .fromTo('#flood', { scaleX: 6 / 1080 }, { scaleX: 1, duration: .5, ease: 'expo.inOut' }, 2.0);
+
+// S2a — CRÉE : lead = letters (masked rise), support = serif, decoration = kicker (fade only)
+tl.fromTo('#w1 .l', { yPercent: 118, rotate: 7 }, { yPercent: 0, rotate: 0, duration: .5, ease: 'back.out(1.7)', stagger: { each: .06, ease: 'power2.in' } }, 2.5)
+  .fromTo('#w1 .serif', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .35 }, 2.74)
+  .fromTo('#w1 .kicker', { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none' }, 2.6)
+  .to('#w1 .l', { yPercent: -118, duration: .14, ease: 'power3.in', stagger: .02 }, 3.34);
+
+// S2b — PARTAGE : burst from the centre, outline pattern drifts in alternate directions
+tl.fromTo('#w2 .l', { scale: .35, opacity: 0, yPercent: 40 }, { scale: 1, opacity: 1, yPercent: 0, duration: .42, ease: 'back.out(2.2)', stagger: { each: .045, from: 'center' } }, 3.5)
+  .fromTo('#w2 .serif', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .3 }, 3.72)
+  .fromTo('#w2 .kicker', { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none' }, 3.58);
+$$('#w2 .p').forEach((el, i) => tl.fromTo(el, { x: i % 2 ? -260 : 0 }, { x: i % 2 ? 0 : -260, duration: 1, ease: 'none' }, 3.5));
+
+// S2c — DÉCOUVRE : drop from above, RGB-split glitch on the beat, then the camera dives into the O
+tl.fromTo('#w3 .l', { yPercent: -118 }, { yPercent: 0, duration: .45, ease: 'back.out(1.5)', stagger: { each: .045, ease: 'power1.out' } }, 4.5)
+  .fromTo('#vfbox', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: .35 }, 4.58)
+  .to('#w3word', { keyframes: [{ textShadow: '-22px -4px 0 #25F4EE, 22px 6px 0 #FE2C55', duration: .04 }, { textShadow: '-7px -7px 0 #25F4EE, 7px 7px 0 #FE2C55', duration: .14 }] }, 5.0)
+  .to('#vfbox', { opacity: 0, duration: .2, ease: 'power2.in' }, 5.5);
+
+// S3 — "pour toi."
+tl.fromTo('#s3text', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .6 }, 7.5)
+  .to('#s3text', { opacity: 0, y: -24, duration: .4, ease: 'power2.in' }, 8.9);
+
+// S4 — logo: crossfade from particles, split into depth, orbit, slam, glitch
+tl.fromTo('.ly', { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none' }, 11.45)
+  .fromTo('#logo3d', { scale: 1.07 }, { scale: 1, duration: .5, ease: 'power2.out', immediateRender: false }, 11.5)
+  .to('.ly.c', { z: -300, duration: .7, ease: 'back.out(1.3)' }, 12.0)
+  .to('.ly.r', { z: -150, duration: .7, ease: 'back.out(1.3)' }, 12.04)
+  .to('.ly.w', { z: 60, duration: .7, ease: 'back.out(1.3)' }, 12.08)
+  .to('#logo3d', { rotationY: -55, rotationX: 16, duration: 1.0, ease: 'power2.inOut' }, 12.0)
+  .to('#logo3d', { rotationY: 40, rotationX: -10, duration: .75, ease: 'power2.inOut' }, 13.0)
+  .to('#logo3d', { rotationY: 0, rotationX: 0, duration: .25, ease: 'expo.in' }, 13.75)
+  .to('.ly', { z: 0, duration: .25, ease: 'expo.in' }, 13.75);
+[14.5, 15.0, 15.5].forEach((b, i) => {
+  const a = [30, 40, 26][i];
+  tl.to('.ly.c', { x: -a, y: -OFF + (i - 1) * 8, duration: .03, ease: 'none' }, b)
+    .to('.ly.r', { x: a, y: OFF - (i - 1) * 8, duration: .03, ease: 'none' }, b)
+    .to('.ly.c', { x: -OFF, y: -OFF, duration: .16, ease: 'power3.out' }, b + .07)
+    .to('.ly.r', { x: OFF, y: OFF, duration: .16, ease: 'power3.out' }, b + .07)
+    .fromTo('.ly.w', { skewX: i % 2 ? -10 : 10 }, { skewX: 0, duration: .16, ease: 'power3.out', immediateRender: false }, b);
+});
+
+// S5 — end card (one entrance each; lead = wordmark)
+tl.to('#logoWrap', { y: -250, scale: .62, duration: .75, ease: 'back.out(1.25)' }, 16.0)
+  .fromTo('#wordmark .l', { yPercent: 118 }, { yPercent: 0, duration: .5, ease: 'back.out(1.6)', stagger: { each: .065, ease: 'power1.in' } }, 16.25)
+  .fromTo('#tagline', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .55 }, 16.85)
+  .fromTo('#rule', { scaleX: 0 }, { scaleX: 1, duration: .6, ease: 'expo.out' }, 17.2)
+  .set({}, {}, 20);
+tl.progress(1).progress(0);                                          // initialise every tween once
+
+// ── camera (keyframed in seconds, separate from GSAP so it can span scenes) ──
+let O = { x: 540, y: 960 };
+function measureO() {
+  const root = $('#stage'); let el = $('#Obase'), x = 0, y = 0;
+  const off = e => { let ox = 0, oy = 0; while (e && e !== root) { ox += e.offsetLeft; oy += e.offsetTop; e = e.offsetParent; } return [ox, oy]; };
+  const [bx, by] = off(el);                                          // baseline, at the end of the O glyph
+  const [mx] = off($('#Omask'));
+  const c = document.createElement('canvas').getContext('2d'); c.font = "148px 'Archivo Black'";
+  const m = c.measureText('O');
+  x = mx + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 + m.actualBoundingBoxLeft * -0; y = by - m.actualBoundingBoxAscent / 2 + m.actualBoundingBoxDescent / 2;
+  O = { x: mx + (-m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 2, y };
+}
+const shakes = [[2.5, 10], [11.5, 14], [14.0, 26], [15.0, 9], [16.0, 6]];
+function shake(t) { let dx = 0, dy = 0; shakes.forEach(([ti, A], i) => { const u = t - ti; if (u >= 0 && u < .6) { const e = A * Math.exp(-u * 9); dx += e * Math.sin(u * 63 + i); dy += e * Math.cos(u * 51 + i * 2); } }); return [dx, dy]; }
+const camPush = kf([[0, 1], [2.0, 1.08], [2.4999, 1.08]]);
+function camera(t) {
+  let s = 1, px = 540, py = 960, tx = 540, ty = 960, rot = 0;
+  if (t < 2.5) { s = camPush(t); rot = lerp(0, -1.2, seg(t, 0, 2)); }
+  else if (t < 3.5) s = lerp(1.0, 1.05, seg(t, 2.5, 3.5));
+  else if (t < 4.5) { s = lerp(1.06, 1.0, seg(t, 3.5, 4.5)); rot = lerp(1.2, 0, seg(t, 3.5, 4.5)); }
+  else if (t < 6.5) {                                               // dive through the O
+    const k = easeIn(seg(t, 5.5, 6.45));
+    s = lerp(lerp(1, 1.04, seg(t, 4.5, 5.5)), 90, k);
+    px = O.x; py = O.y; tx = lerp(O.x, 540, ease(seg(t, 5.5, 6.2))); ty = lerp(O.y, 960, ease(seg(t, 5.5, 6.2)));
+  }
+  else if (t < 16) { s = 1 + 0.16 * Math.exp(-Math.max(0, t - 14) * 6) * (t >= 14 ? 1 : 0) + 0.03 * seg(t, 11.5, 14); }
+  else s = lerp(1.0, 1.035, seg(t, 16.6, 20));
+  if (t >= 14 && t < 16) s = 1 + 0.18 * (1 - spring(t - 14, 16, 0.55)) + 0.0;   // punch-in that settles
+  const [dx, dy] = shake(t);
+  return `translate(${tx + dx}px,${ty + dy}px) rotate(${rot}deg) scale(${s}) translate(${-px}px,${-py}px)`;
+}
+const pRotZ = kf([[6.0, -30], [8.0, 0], [10.6, 22], [11.2, 0]]), pRotX = kf([[6.0, 40], [8.5, 12], [11.0, 0]]), pScale = kf([[6.0, .6], [8.0, 1.12], [11.1, 1.0]]);
+
+// ── seek(t): every element is a pure function of t ──
+const typedFull = 'LOGO MOTION STUDY — 2026';
+const scenes = [[0, '01', 'SPARK'], [2.5, '02', 'KINETIC TYPE'], [6.5, '03', 'PARTICULES'], [11.5, '04', 'LOGO 3D'], [16, '05', 'END CARD']];
+function seek(t) {
+  t = clamp(t, 0, VIDEO.duration - 1e-4);
+  tl.seek(t, true);
+  VIS.forEach(([sel, a, b]) => { $(sel).style.visibility = t >= a && t < b ? 'visible' : 'hidden'; });
+  let bgc = BGS[0][1]; for (const [a, c] of BGS) if (t >= a) bgc = c; $('#bg').style.backgroundColor = bgc;
+  $('#cam').style.transform = camera(t);
+  $('#pwrap').style.transform = `perspective(1600px) rotateX(${pRotX(t)}deg) rotateZ(${pRotZ(t)}deg) scale(${pScale(t)})`;
+  drawParticles(t);
+  $('#glow').style.opacity = seg(t, 11.3, 12.2);
+  $('#glow').style.transform = `translate(${Math.sin(t * .6) * 40}px, ${Math.cos(t * .5) * 50}px)`;
+  const n = Math.floor(lerp(0, typedFull.length, seg(t, 17.5, 18.6)));
+  $('#typed').textContent = typedFull.slice(0, n) + (t > 17.4 && Math.floor((t - 17.4) * 2.5) % 2 === 0 ? '▌' : ' ');
+  let sc = scenes[0]; for (const s of scenes) if (t >= s[0]) sc = s;
+  $('#hudScene').textContent = `SCENE ${sc[1]} / 05`; $('#hudCat').textContent = sc[2];
+  const sec = Math.floor(t), fr = Math.floor((t - sec) * 60);
+  $('#tc').textContent = `00:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`;
+  $('#rec').style.opacity = Math.floor(t * 2) % 2 ? .35 : 1;
+  $('#grain').style.backgroundImage = grainTiles[Math.floor(t * 24) % 4];
+  $('#hud').style.color = (t >= 2.5 && t < 3.5) ? '#08080C' : '#fff';
+}
+window.seek = seek;
+
+// ── soundtrack (synthesised, same timeline numbers) ──
+window.buildAudio = async function (ctx) {
+  const r = rng(99), sr = ctx.sampleRate;
+  const nb = ctx.createBuffer(1, sr * 2, sr); { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; }
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = .003; comp.release.value = .15;
+  const master = ctx.createGain(); master.gain.value = .8; master.connect(comp); comp.connect(ctx.destination);
+  const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
+  const noise = (t, dur, type, f, q, peak, a = .002, out = master) => { const s = ctx.createBufferSource(); s.buffer = nb; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ctx.createGain(); env(g, t, a, peak, dur); s.connect(fl); fl.connect(g); g.connect(out); s.start(t, r() * 1.5); s.stop(t + a + dur + .05); return fl; };
+  const tone = (t, f, dur, type = 'sine', peak = .2, a = .003, f2 = null) => { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); const g = ctx.createGain(); env(g, t, a, peak, dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + a + dur + .05); };
+  const kick = (t, p = .9) => { tone(t, 160, .32, 'sine', p, .002, 42); noise(t, .02, 'highpass', 2500, .7, .12); };
+  const clap = (t, p = .28) => { [0, .012, .024].forEach(o => noise(t + o, .12, 'bandpass', 1600, 1.2, p)); };
+  const hat = (t, p = .07) => noise(t, .04, 'highpass', 8000, .7, p);
+  const bass = (t, f, dur = .22, p = .22) => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(900, t); fl.frequency.exponentialRampToValueAtTime(140, t + dur); const g = ctx.createGain(); env(g, t, .004, p, dur); o.connect(fl); fl.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05); };
+  const impact = (t, p = .9) => { tone(t, 75, 1.4, 'sine', p, .003, 28); noise(t, .5, 'lowpass', 900, .7, .5); noise(t, .18, 'highpass', 3000, .7, .2); };
+  const whoosh = (t, dur, f0 = 250, f1 = 4500, p = .35) => { const s = ctx.createBufferSource(); s.buffer = nb; s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.value = 1.6; fl.frequency.setValueAtTime(f0, t); fl.frequency.exponentialRampToValueAtTime(f1, t + dur * .75); fl.frequency.exponentialRampToValueAtTime(f0 * 1.5, t + dur); const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p, t + dur * .7); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(fl); fl.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .05); };
+  const riser = (t0, t1, p = .25) => { whoosh(t0, t1 - t0, 300, 7000, p); const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t0); o.frequency.exponentialRampToValueAtTime(880, t1); const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(400, t0); fl.frequency.exponentialRampToValueAtTime(5000, t1); const g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(p * .35, t1 - .02); g.gain.linearRampToValueAtTime(0, t1); o.connect(fl); fl.connect(g); g.connect(master); o.start(t0); o.stop(t1 + .05); };
+  const pad = (t0, t1, fs, p = .05) => fs.forEach((f, i) => [-6, 6].forEach(dt => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt; const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 1300; const g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(p, t0 + .4); g.gain.setValueAtTime(p, t1 - .3); g.gain.linearRampToValueAtTime(0, t1 + .2); o.connect(fl); fl.connect(g); g.connect(master); o.start(t0); o.stop(t1 + .3); }));
+  const bell = (t, f, p = .16, d = 2.6) => { tone(t, f, d, 'sine', p, .002); tone(t, f * 2.01, d * .6, 'sine', p * .4, .002); tone(t, f * 3.02, d * .3, 'sine', p * .2, .002); };
+
+  const B = .5, roots = [55, 43.65, 65.41, 49.0];                 // Am F C G
+  const chords = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]];
+  const rootAt = t => roots[Math.floor(t / 2) % 4];
+
+  // S1
+  tone(0, 880, .14, 'triangle', .14); tone(.5, 1320, .12, 'triangle', .12); tone(1.0, 1320, .12, 'triangle', .12);
+  tone(1.5, 600, .3, 'sine', .12, .004, 2400); riser(1.0, 2.5, .22); whoosh(2.0, .5, 300, 6000, .35);
+  // S2
+  impact(2.5, .8);
+  for (let t = 2.5; t < 5.5; t += B) { kick(t); if (Math.round((t - 2.5) / B) % 2) clap(t); }
+  for (let t = 2.5; t < 5.5; t += B / 2) { hat(t + B / 4, .06); bass(t, rootAt(t) * 2, .2); }
+  [2.5, 3.5, 4.5].forEach((t, i) => { tone(t, [1046, 1174, 1318][i], .1, 'square', .05); whoosh(t - .12, .2, 800, 5000, .14); });
+  for (let i = 0; i < 8; i++) tone(4.5 + i * .045, 2000 + i * 120, .03, 'square', .025);
+  tone(5.0, 3000, .04, 'square', .05); noise(5.0, .05, 'bandpass', 3000, 2, .12);
+  whoosh(5.4, 1.15, 150, 6000, .45); riser(5.5, 6.45, .2);
+  // S3
+  impact(6.5, .45); pad(6.5, 11.5, chords[0], .035);
+  for (let t = 7.0; t < 11.0; t += 1) kick(t, .7);
+  for (let t = 7.0; t < 11.0; t += B) hat(t + B / 2, .05);
+  for (let t = 6.5; t < 11; t += 1) bass(t, rootAt(t), .8, .18);
+  riser(9.5, 11.5, .28);
+  for (let i = 0; i < 16; i++) clap(10.5 + i * .0625, .06 + i * .012);
+  // S4
+  impact(11.5, 1); whoosh(11.95, .6, 200, 4000, .3); whoosh(12.95, .7, 200, 4000, .3); whoosh(13.7, .3, 400, 8000, .35);
+  for (let t = 11.5; t < 16; t += B) { if (t < 13.75 || t >= 14) { kick(t); if (Math.round((t - 11.5) / B) % 2) clap(t); } }
+  for (let t = 11.5; t < 16; t += B / 4) hat(t, Math.round(t / (B / 4)) % 2 ? .035 : .06);
+  for (let t = 11.5; t < 16; t += B / 2) bass(t, rootAt(t) * 2, .2, .24);
+  pad(11.5, 16, chords[2], .025);
+  impact(14.0, 1.1); bell(14.0, 659.3, .1, 1.8);
+  [14.5, 15.0, 15.5].forEach(t => { tone(t, 1760, .05, 'square', .06); tone(t + .05, 880, .05, 'square', .05); noise(t, .06, 'bandpass', 4000, 3, .14); });
+  // S5
+  whoosh(15.8, .45, 300, 5000, .3); kick(16.0, 1); impact(16.0, .5);
+  bell(16.25, 880, .15, 3.5); bell(16.25, 1318.5, .08, 3);
+  pad(16.0, 20, [220, 329.6, 440, 493.9], .03); bass(16.0, 55, 3.6, .2);
+  for (let i = 0; i < typedFull.length; i++) tone(17.5 + i * (1.1 / typedFull.length), 2600 + (i % 3) * 180, .025, 'square', .03);
+  bell(19.0, 1760, .05, 1.0);
+};
+
+// ── preview UI (hidden with ?render) ──
+function fit() { if (RENDER) return; const s = Math.min(innerWidth / 1080, (innerHeight - 60) / 1920); $('#stage').style.transform = `scale(${s})`; $('#stage').style.left = (innerWidth - 1080 * s) / 2 + 'px'; }
+addEventListener('resize', fit); fit();
+document.fonts.ready.then(() => { measureO(); seek(0); });
+measureO(); seek(0);
+if (!RENDER) {
+  let buf, ac, src, startAt = 0, offset = 0, playing = false;
+  async function play() { ac ??= new AudioContext(); if (!buf) { const off = new OfflineAudioContext(2, Math.ceil(48000 * VIDEO.duration), 48000); await buildAudio(off); buf = await off.startRendering(); } src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start(0, offset % VIDEO.duration); startAt = ac.currentTime; playing = true; $('#pp').textContent = '❚❚ Pause'; }
+  function pause() { if (!playing) return; offset = now(); src.stop(); playing = false; $('#pp').textContent = '▶ Lecture'; }
+  function now() { return playing ? (offset + ac.currentTime - startAt) % VIDEO.duration : offset; }
+  $('#pp').onclick = () => playing ? pause() : play();
+  $('#scrub').oninput = e => { const was = playing; pause(); offset = +e.target.value; if (was) play(); };
+  (function loop() { const t = now(); seek(t); $('#scrub').value = t; $('#tlabel').textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
