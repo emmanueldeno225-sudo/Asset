@@ -1,0 +1,3 @@
+# Sons du pack : non publiés (dépôt public, licence du pack inconnue).
+# Les recréer : python3 -I outils/extraire_pack.py <vidéo du pack>
+*.ogg

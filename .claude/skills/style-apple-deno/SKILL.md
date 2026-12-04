@@ -169,11 +169,27 @@ portrait (une miniature) et dis-le dans le rapport.
 2. **Rendu final** : `node <skill>/scripts/render.mjs index.html video.mp4 60 4 4` (60 i/s, flou de
    mouvement sur 4 sous-images, 4 processus ; ~5 min pour 20 s). Lance-le en arrière-plan.
    Il produit `video_silent.mp4`.
-3. **Son** avec le skill `sound-effects` : un `cues.json` tiré du plan (clic, pop, whoosh,
-   tick par touche, ding de validation, impact sur la carte de fin), un `swaps.json` pour varier
-   les sons d'une même catégorie, la musique coupée pour que son groove démarre à la
-   transition-signature. Cible −16 LUFS, crête vraie < −4 dBFS. Musique Mixkit : jamais committée
-   (`.gitignore`), vérifier la page de licence.
+3. **Son : le pack de Deno d'abord** (`assets/sons-pack-premium/`, lire `catalogue.md` : meilleurs
+   sons par usage, doublons, sons presque muets au téléphone). Si les `.ogg` manquent, les recréer
+   avec `outils/extraire_pack.py <vidéo du pack>` (non publiés : dépôt public, licence inconnue).
+   - Mesure l'image avant de poser un son : différence image par image du rendu muet
+     (`ffmpeg … -vf scale=192:108,format=gray -f rawvideo`, moyenne des écarts entre images) et
+     planche des passages clés. Lis aussi les horaires dans `index.html` (appuis de clic, frappes,
+     apparitions en cascade). Dans la formation, le passage au noir annoncé à 3,50 s balaie l'écran
+     à 3,57–3,72 s.
+   - Écris une feuille comme `demos/formation-morph/sons-pack.json`. Clics, pops et dings : caler
+     l'attaque. Souffles et montées : caler le pic sur le milieu du mouvement. Clic : appui et
+     relâchement séparés. Clavier : une frappe par lettre affichée. Instant différent en 16:9 et
+     9:16 : `{"16x9": …, "9x16": …}`.
+   - `python3 <skill>/scripts/sons_pack.py feuille.json --format 16x9 --out <dossier>` règle chaque
+     son par **rapport à la musique au même instant** (clic +3 dB, pop +1, souffle −2…+2, ding +4,
+     succès +6, choc +8). Passe-haut 90–180 Hz sur les souffles graves. La musique baisse de 2–3 dB
+     sous les dings et le choc.
+   - `python3 <skill>/scripts/master_audio.py <dossier>/mix.wav video_silent.mp4 video.mp4` : −16 LUFS
+     et crête vraie < −4 dBFS, mesurées sur le MP4 encodé, avec contrôle en mono.
+   - À défaut de son adapté dans le pack, prends le skill `sound-effects` (`cues.json` +
+     `swaps.json`). Musique : coupée pour que son groove démarre à la transition-signature.
+     Musique Mixkit : jamais committée (`.gitignore`), vérifier la page de licence.
 4. **Contrôle** : `ffprobe` (20 s, 1080×1920, 60 i/s, piste audio), puis une planche de 12 images
    extraites du MP4 final.
 

@@ -1,0 +1,1565 @@
+{
+ "source": {
+  "sha256": "74ae6f1b2dd178b459eae62ff283923180ed9c3948e8ad6882f1b9c516b6c8fc",
+  "duree_s": 145.543
+ },
+ "titres": {
+  "crop": "560:28:350:241",
+  "fps": 20,
+  "seuil": 6,
+  "changements": [
+   0.0,
+   2.3,
+   3.35,
+   5.6,
+   7.25,
+   9.2,
+   10.65,
+   13.2,
+   14.9,
+   15.85,
+   17.5,
+   19.6,
+   21.0,
+   22.3,
+   23.85,
+   24.45,
+   27.15,
+   28.55,
+   30.35,
+   32.05,
+   33.15,
+   35.1,
+   36.35,
+   37.4,
+   38.5,
+   39.0,
+   41.4,
+   42.1,
+   42.45,
+   43.6,
+   45.1,
+   46.35,
+   47.6,
+   48.8,
+   49.2,
+   50.2,
+   51.45,
+   52.05,
+   53.35,
+   54.05,
+   55.0,
+   56.25,
+   57.35,
+   59.55,
+   61.1,
+   62.4,
+   63.5,
+   64.95,
+   68.35,
+   69.55,
+   70.6,
+   71.6,
+   72.15,
+   73.5,
+   74.6,
+   76.8,
+   77.65,
+   78.1,
+   80.2,
+   81.0,
+   81.8,
+   82.95,
+   83.55,
+   84.4,
+   86.3,
+   86.8,
+   87.35,
+   87.9,
+   88.75,
+   90.1,
+   90.65,
+   91.35,
+   92.4,
+   93.45,
+   95.95,
+   96.6,
+   97.4,
+   98.45,
+   99.1,
+   99.75,
+   100.45,
+   101.3,
+   102.3,
+   103.35,
+   104.65,
+   106.0,
+   106.9,
+   109.0,
+   111.15,
+   112.4,
+   113.4,
+   114.5,
+   115.75,
+   118.25,
+   121.0,
+   122.2,
+   123.7,
+   144.65
+  ]
+ },
+ "sons": [
+  {
+   "id": 0,
+   "nom": "CINEMATIC SUB BOOM",
+   "famille": "impact",
+   "fichier": "000-cinematic-sub-boom.ogg",
+   "t0": 0.735,
+   "t1": 2.245,
+   "pic_s": 0.37,
+   "centre_s": 0.341,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.735
+  },
+  {
+   "id": 1,
+   "nom": "QUICK WHIP SNAP",
+   "famille": "whoosh",
+   "fichier": "001-quick-whip-snap.ogg",
+   "t0": 2.49,
+   "t1": 3.22,
+   "pic_s": 0.045,
+   "centre_s": 0.169,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.19
+  },
+  {
+   "id": 2,
+   "nom": "WHOOSH CINEMATIC HIT",
+   "famille": "whoosh",
+   "fichier": "002-whoosh-cinematic-hit.ogg",
+   "t0": 3.54,
+   "t1": 5.62,
+   "pic_s": 0.135,
+   "centre_s": 0.903,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.19
+  },
+  {
+   "id": 3,
+   "nom": "HEAVY IMPACT SLAM",
+   "famille": "impact",
+   "fichier": "003-heavy-impact-slam.ogg",
+   "t0": 5.88,
+   "t1": 7.25,
+   "pic_s": 0.29,
+   "centre_s": 0.368,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.28
+  },
+  {
+   "id": 4,
+   "nom": "GLASS SHATTER DEBRIS",
+   "famille": "impact",
+   "fichier": "004-glass-shatter-debris.ogg",
+   "t0": 7.46,
+   "t1": 9.06,
+   "pic_s": 0.19,
+   "centre_s": 0.27,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.21
+  },
+  {
+   "id": 5,
+   "nom": "DEEP BASS DROP",
+   "famille": "impact",
+   "fichier": "005-deep-bass-drop.ogg",
+   "t0": 9.535,
+   "t1": 10.65,
+   "pic_s": 0.02,
+   "centre_s": 0.246,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.335
+  },
+  {
+   "id": 6,
+   "nom": "SWORD METALLIC RING",
+   "famille": "foley",
+   "fichier": "006-sword-metallic-ring.ogg",
+   "t0": 10.96,
+   "t1": 13.17,
+   "pic_s": 0.13,
+   "centre_s": 0.185,
+   "parties_s": [
+    0.0,
+    1.945
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.31
+  },
+  {
+   "id": 7,
+   "nom": "DIGITAL GLITCH BURST",
+   "famille": "glitch",
+   "fichier": "007-digital-glitch-burst.ogg",
+   "t0": 13.39,
+   "t1": 14.925,
+   "pic_s": 0.765,
+   "centre_s": 0.9,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": true,
+   "ecart_titre_s": 0.19
+  },
+  {
+   "id": 8,
+   "nom": "HEAVY CINEMATIC BOOM",
+   "famille": "impact",
+   "fichier": "008-heavy-cinematic-boom.ogg",
+   "t0": 15.125,
+   "t1": 15.85,
+   "pic_s": 0.035,
+   "centre_s": 0.158,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.225
+  },
+  {
+   "id": 9,
+   "nom": "CASH REGISTER CHA CHING",
+   "famille": "ding",
+   "fichier": "009-cash-register-cha-ching.ogg",
+   "t0": 16.06,
+   "t1": 17.15,
+   "pic_s": 0.66,
+   "centre_s": 0.406,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.21
+  },
+  {
+   "id": 10,
+   "nom": "FAST TRANSITION SWOOSH",
+   "famille": "whoosh",
+   "fichier": "010-fast-transition-swoosh.ogg",
+   "t0": 17.715,
+   "t1": 19.58,
+   "pic_s": 0.225,
+   "centre_s": 0.69,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.215
+  },
+  {
+   "id": 11,
+   "nom": "DRAMATIC REVEAL STING",
+   "famille": "impact",
+   "fichier": "011-dramatic-reveal-sting.ogg",
+   "t0": 19.925,
+   "t1": 20.975,
+   "pic_s": 0.17,
+   "centre_s": 0.182,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.325
+  },
+  {
+   "id": 12,
+   "nom": "BLADE UNSHEATHE",
+   "famille": "foley",
+   "fichier": "012-blade-unsheathe.ogg",
+   "t0": 21.24,
+   "t1": 22.32,
+   "pic_s": 0.115,
+   "centre_s": 0.352,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.24
+  },
+  {
+   "id": 13,
+   "nom": "CINEMATIC BASS WHOOSH",
+   "famille": "whoosh",
+   "fichier": "013-cinematic-bass-whoosh.ogg",
+   "t0": 22.535,
+   "t1": 23.845,
+   "pic_s": 1.14,
+   "centre_s": 0.901,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.235
+  },
+  {
+   "id": 14,
+   "nom": "CRISP BELL DING",
+   "famille": "ding",
+   "fichier": "014-crisp-bell-ding.ogg",
+   "t0": 24.075,
+   "t1": 24.46,
+   "pic_s": 0.015,
+   "centre_s": 0.113,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.225
+  },
+  {
+   "id": 15,
+   "nom": "SUB BASS DROP",
+   "famille": "impact",
+   "fichier": "015-sub-bass-drop.ogg",
+   "t0": 24.72,
+   "t1": 27.05,
+   "pic_s": 0.97,
+   "centre_s": 0.797,
+   "parties_s": [
+    0.0,
+    1.445
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.27
+  },
+  {
+   "id": 16,
+   "nom": "HEAVY PUNCH IMPACT",
+   "famille": "impact",
+   "fichier": "016-heavy-punch-impact.ogg",
+   "t0": 27.37,
+   "t1": 28.485,
+   "pic_s": 0.235,
+   "centre_s": 0.216,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.22
+  },
+  {
+   "id": 17,
+   "nom": "DEEP BASS BOOM",
+   "famille": "impact",
+   "fichier": "017-deep-bass-boom.ogg",
+   "t0": 28.785,
+   "t1": 30.29,
+   "pic_s": 0.215,
+   "centre_s": 0.307,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.235
+  },
+  {
+   "id": 18,
+   "nom": "HEAVY WIND WHOOSH",
+   "famille": "whoosh",
+   "fichier": "018-heavy-wind-whoosh.ogg",
+   "t0": 30.55,
+   "t1": 32.03,
+   "pic_s": 0.415,
+   "centre_s": 0.683,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.2
+  },
+  {
+   "id": 19,
+   "nom": "DIGITAL DATA GLITCH",
+   "famille": "glitch",
+   "fichier": "019-digital-data-glitch.ogg",
+   "t0": 32.25,
+   "t1": 33.115,
+   "pic_s": 0.325,
+   "centre_s": 0.289,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.2
+  },
+  {
+   "id": 20,
+   "nom": "SCI-FI RISING WHOOSH",
+   "famille": "riser",
+   "fichier": "020-sci-fi-rising-whoosh.ogg",
+   "t0": 33.37,
+   "t1": 35.11,
+   "pic_s": 1.505,
+   "centre_s": 1.375,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.22
+  },
+  {
+   "id": 21,
+   "nom": "SWORD SLASH WHOOSH",
+   "famille": "whoosh",
+   "fichier": "021-sword-slash-whoosh.ogg",
+   "t0": 35.41,
+   "t1": 36.35,
+   "pic_s": 0.185,
+   "centre_s": 0.196,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.31
+  },
+  {
+   "id": 22,
+   "nom": "ELECTRIC ZAP CRACKLE",
+   "famille": "glitch",
+   "fichier": "022-electric-zap-crackle.ogg",
+   "t0": 36.63,
+   "t1": 37.36,
+   "pic_s": 0.07,
+   "centre_s": 0.165,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.28
+  },
+  {
+   "id": 23,
+   "nom": "GLASS SHATTER CRASH",
+   "famille": "impact",
+   "fichier": "023-glass-shatter-crash.ogg",
+   "t0": 37.6,
+   "t1": 38.49,
+   "pic_s": 0.035,
+   "centre_s": 0.133,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.2
+  },
+  {
+   "id": 24,
+   "nom": "WATER DROPLET PLOP",
+   "famille": "pop",
+   "fichier": "024-water-droplet-plop.ogg",
+   "t0": 38.715,
+   "t1": 39.025,
+   "pic_s": 0.065,
+   "centre_s": 0.074,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.215
+  },
+  {
+   "id": 25,
+   "nom": "COMIC PUNCH HIT",
+   "famille": "impact",
+   "fichier": "025-comic-punch-hit.ogg",
+   "t0": 39.305,
+   "t1": 40.96,
+   "pic_s": 0.22,
+   "centre_s": 0.354,
+   "parties_s": [
+    0.0,
+    1.3
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.305
+  },
+  {
+   "id": 26,
+   "nom": "PUNCHY SLAP SMACK",
+   "famille": "impact",
+   "fichier": "026-punchy-slap-smack.ogg",
+   "t0": 41.675,
+   "t1": 42.0,
+   "pic_s": 0.06,
+   "centre_s": 0.074,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.275
+  },
+  {
+   "id": 27,
+   "nom": "WATER DROP BLOOP",
+   "famille": "pop",
+   "fichier": "027-water-drop-bloop.ogg",
+   "t0": 42.31,
+   "t1": 42.46,
+   "pic_s": 0.045,
+   "centre_s": 0.058,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.21
+  },
+  {
+   "id": 28,
+   "nom": "CINEMATIC BASS BOOM",
+   "famille": "impact",
+   "fichier": "028-cinematic-bass-boom.ogg",
+   "t0": 42.7,
+   "t1": 43.625,
+   "pic_s": 0.17,
+   "centre_s": 0.195,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.25
+  },
+  {
+   "id": 29,
+   "nom": "DEEP CINEMATIC WHOOSH",
+   "famille": "whoosh",
+   "fichier": "029-deep-cinematic-whoosh.ogg",
+   "t0": 43.855,
+   "t1": 44.935,
+   "pic_s": 0.225,
+   "centre_s": 0.262,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.255
+  },
+  {
+   "id": 30,
+   "nom": "SOFT AIR WHOOSH",
+   "famille": "whoosh",
+   "fichier": "030-soft-air-whoosh.ogg",
+   "t0": 45.375,
+   "t1": 46.34,
+   "pic_s": 0.66,
+   "centre_s": 0.579,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.275
+  },
+  {
+   "id": 31,
+   "nom": "FAST TRANSITION WHOOSH",
+   "famille": "whoosh",
+   "fichier": "031-fast-transition-whoosh.ogg",
+   "t0": 46.605,
+   "t1": 47.605,
+   "pic_s": 0.66,
+   "centre_s": 0.58,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.255
+  },
+  {
+   "id": 32,
+   "nom": "DEEP AIR WHOOSH",
+   "famille": "whoosh",
+   "fichier": "032-deep-air-whoosh.ogg",
+   "t0": 47.81,
+   "t1": 48.785,
+   "pic_s": 0.18,
+   "centre_s": 0.216,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.21
+  },
+  {
+   "id": 33,
+   "nom": "WATER DROP POP",
+   "famille": "pop",
+   "fichier": "033-water-drop-pop.ogg",
+   "t0": 49.005,
+   "t1": 49.16,
+   "pic_s": 0.065,
+   "centre_s": 0.07,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.205
+  },
+  {
+   "id": 34,
+   "nom": "NOTIFICATION CHIME",
+   "famille": "ding",
+   "fichier": "034-notification-chime.ogg",
+   "t0": 49.43,
+   "t1": 50.2,
+   "pic_s": 0.01,
+   "centre_s": 0.138,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.23
+  },
+  {
+   "id": 35,
+   "nom": "BRIGHT BELL DING",
+   "famille": "ding",
+   "fichier": "035-bright-bell-ding.ogg",
+   "t0": 50.46,
+   "t1": 51.39,
+   "pic_s": 0.045,
+   "centre_s": 0.262,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.26
+  },
+  {
+   "id": 36,
+   "nom": "SOFT UI NOTIFICATION",
+   "famille": "ding",
+   "fichier": "036-soft-ui-notification.ogg",
+   "t0": 51.74,
+   "t1": 52.045,
+   "pic_s": 0.015,
+   "centre_s": 0.059,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.29
+  },
+  {
+   "id": 37,
+   "nom": "SUCCESS ARPEGGIO CHIME",
+   "famille": "ding",
+   "fichier": "037-success-arpeggio-chime.ogg",
+   "t0": 52.255,
+   "t1": 53.37,
+   "pic_s": 0.385,
+   "centre_s": 0.348,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.205
+  },
+  {
+   "id": 38,
+   "nom": "ASCENDING UI CHIME",
+   "famille": "ding",
+   "fichier": "038-ascending-ui-chime.ogg",
+   "t0": 53.61,
+   "t1": 53.955,
+   "pic_s": 0.015,
+   "centre_s": 0.133,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.26
+  },
+  {
+   "id": 39,
+   "nom": "SUCCESS CHIME DING",
+   "famille": "ding",
+   "fichier": "039-success-chime-ding.ogg",
+   "t0": 54.37,
+   "t1": 54.985,
+   "pic_s": 0.07,
+   "centre_s": 0.113,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.32
+  },
+  {
+   "id": 40,
+   "nom": "SOFT SYNTH CHIME",
+   "famille": "ding",
+   "fichier": "040-soft-synth-chime.ogg",
+   "t0": 55.23,
+   "t1": 56.245,
+   "pic_s": 0.54,
+   "centre_s": 0.493,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.23
+  },
+  {
+   "id": 41,
+   "nom": "FAST KEYBOARD TYPING",
+   "famille": "typing",
+   "fichier": "041-fast-keyboard-typing.ogg",
+   "t0": 56.46,
+   "t1": 57.315,
+   "pic_s": 0.645,
+   "centre_s": 0.406,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.21
+  },
+  {
+   "id": 42,
+   "nom": "ASCENDING MAGIC SPARKLE",
+   "famille": "ding",
+   "fichier": "042-ascending-magic-sparkle.ogg",
+   "t0": 57.675,
+   "t1": 59.535,
+   "pic_s": 0.11,
+   "centre_s": 0.336,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.325
+  },
+  {
+   "id": 43,
+   "nom": "SERVICE BELL PING",
+   "famille": "ding",
+   "fichier": "043-service-bell-ping.ogg",
+   "t0": 59.865,
+   "t1": 61.045,
+   "pic_s": 0.085,
+   "centre_s": 0.207,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.315
+  },
+  {
+   "id": 44,
+   "nom": "NOTIFICATION BELL DING",
+   "famille": "ding",
+   "fichier": "044-notification-bell-ding.ogg",
+   "t0": 61.5,
+   "t1": 62.35,
+   "pic_s": 0.015,
+   "centre_s": 0.06,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.4
+  },
+  {
+   "id": 45,
+   "nom": "TWO-TONE MAGIC DING",
+   "famille": "ding",
+   "fichier": "045-two-tone-magic-ding.ogg",
+   "t0": 62.705,
+   "t1": 63.47,
+   "pic_s": 0.015,
+   "centre_s": 0.056,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.305
+  },
+  {
+   "id": 46,
+   "nom": "FAIRY DUST SPARKLE",
+   "famille": "ding",
+   "fichier": "046-fairy-dust-sparkle.ogg",
+   "t0": 63.795,
+   "t1": 64.975,
+   "pic_s": 0.085,
+   "centre_s": 0.602,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.295
+  },
+  {
+   "id": 47,
+   "nom": "RAPID KEYBOARD TYPING",
+   "famille": "typing",
+   "fichier": "047-rapid-keyboard-typing.ogg",
+   "t0": 65.175,
+   "t1": 68.305,
+   "pic_s": 2.06,
+   "centre_s": 1.481,
+   "parties_s": [
+    0.0,
+    1.58
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.225
+  },
+  {
+   "id": 48,
+   "nom": "MAGIC SPARKLE CHIME",
+   "famille": "ding",
+   "fichier": "048-magic-sparkle-chime.ogg",
+   "t0": 68.625,
+   "t1": 69.46,
+   "pic_s": 0.1,
+   "centre_s": 0.419,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.275
+  },
+  {
+   "id": 49,
+   "nom": "MAGICAL SPARKLE CHIME",
+   "famille": "ding",
+   "fichier": "049-magical-sparkle-chime.ogg",
+   "t0": 69.75,
+   "t1": 70.61,
+   "pic_s": 0.165,
+   "centre_s": 0.321,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.2
+  },
+  {
+   "id": 50,
+   "nom": "MECHANICAL KEYBOARD TYPING",
+   "famille": "typing",
+   "fichier": "050-mechanical-keyboard-typing.ogg",
+   "t0": 70.81,
+   "t1": 71.56,
+   "pic_s": 0.06,
+   "centre_s": 0.347,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.21
+  },
+  {
+   "id": 51,
+   "nom": "BRIGHT WATER PLOP",
+   "famille": "pop",
+   "fichier": "051-bright-water-plop.ogg",
+   "t0": 71.83,
+   "t1": 72.15,
+   "pic_s": 0.07,
+   "centre_s": 0.102,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.23
+  },
+  {
+   "id": 52,
+   "nom": "DIGITAL LIQUID BLOOP",
+   "famille": "pop",
+   "fichier": "052-digital-liquid-bloop.ogg",
+   "t0": 72.405,
+   "t1": 73.505,
+   "pic_s": 0.14,
+   "centre_s": 0.243,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.255
+  },
+  {
+   "id": 53,
+   "nom": "RAPID MECHANICAL CLICKS",
+   "famille": "click",
+   "fichier": "053-rapid-mechanical-clicks.ogg",
+   "t0": 73.725,
+   "t1": 74.595,
+   "pic_s": 0.75,
+   "centre_s": 0.43,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.225
+  },
+  {
+   "id": 54,
+   "nom": "DIGITAL UI BLOOP",
+   "famille": "pop",
+   "fichier": "054-digital-ui-bloop.ogg",
+   "t0": 74.865,
+   "t1": 76.725,
+   "pic_s": 1.63,
+   "centre_s": 0.724,
+   "parties_s": [
+    0.0,
+    1.49
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.265
+  },
+  {
+   "id": 55,
+   "nom": "RAPID POP CLICKS",
+   "famille": "click",
+   "fichier": "055-rapid-pop-clicks.ogg",
+   "t0": 77.005,
+   "t1": 77.635,
+   "pic_s": 0.07,
+   "centre_s": 0.272,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.205
+  },
+  {
+   "id": 56,
+   "nom": "HOLLOW WATER POP",
+   "famille": "pop",
+   "fichier": "056-hollow-water-pop.ogg",
+   "t0": 77.995,
+   "t1": 78.105,
+   "pic_s": 0.025,
+   "centre_s": 0.026,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.345
+  },
+  {
+   "id": 57,
+   "nom": "CAMERA FLASH CHARGE",
+   "famille": "riser",
+   "fichier": "057-camera-flash-charge.ogg",
+   "t0": 78.495,
+   "t1": 80.13,
+   "pic_s": 0.405,
+   "centre_s": 0.362,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.395
+  },
+  {
+   "id": 58,
+   "nom": "CHAT MESSAGE POP",
+   "famille": "pop",
+   "fichier": "058-chat-message-pop.ogg",
+   "t0": 80.42,
+   "t1": 81.01,
+   "pic_s": 0.02,
+   "centre_s": 0.169,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.22
+  },
+  {
+   "id": 59,
+   "nom": "FIZZING BUBBLE SCATTER",
+   "famille": "foley",
+   "fichier": "059-fizzing-bubble-scatter.ogg",
+   "t0": 81.215,
+   "t1": 81.805,
+   "pic_s": 0.035,
+   "centre_s": 0.216,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.215
+  },
+  {
+   "id": 60,
+   "nom": "CAMERA SHUTTER CLICK",
+   "famille": "click",
+   "fichier": "060-camera-shutter-click.ogg",
+   "t0": 82.14,
+   "t1": 82.855,
+   "pic_s": 0.22,
+   "centre_s": 0.367,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.34
+  },
+  {
+   "id": 61,
+   "nom": "CRISP BUBBLE POP",
+   "famille": "pop",
+   "fichier": "061-crisp-bubble-pop.ogg",
+   "t0": 83.22,
+   "t1": 83.51,
+   "pic_s": 0.06,
+   "centre_s": 0.067,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.27
+  },
+  {
+   "id": 62,
+   "nom": "BUBBLE POP",
+   "famille": "pop",
+   "fichier": "062-bubble-pop.ogg",
+   "t0": 83.775,
+   "t1": 84.155,
+   "pic_s": 0.205,
+   "centre_s": 0.207,
+   "parties_s": [
+    0.0,
+    0.18
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.225
+  },
+  {
+   "id": 63,
+   "nom": "FAST RATCHET CLICKS",
+   "famille": "click",
+   "fichier": "063-fast-ratchet-clicks.ogg",
+   "t0": 84.78,
+   "t1": 86.315,
+   "pic_s": 0.545,
+   "centre_s": 0.698,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.38
+  },
+  {
+   "id": 64,
+   "nom": "BOUNCY CARTOON POP",
+   "famille": "pop",
+   "fichier": "064-bouncy-cartoon-pop.ogg",
+   "t0": 86.545,
+   "t1": 86.74,
+   "pic_s": 0.015,
+   "centre_s": 0.07,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.245
+  },
+  {
+   "id": 65,
+   "nom": "SINGLE BUBBLE POP",
+   "famille": "pop",
+   "fichier": "065-single-bubble-pop.ogg",
+   "t0": 87.04,
+   "t1": 87.355,
+   "pic_s": 0.065,
+   "centre_s": 0.074,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.24
+  },
+  {
+   "id": 66,
+   "nom": "SNAPPY WOOD TAP",
+   "famille": "click",
+   "fichier": "066-snappy-wood-tap.ogg",
+   "t0": 87.57,
+   "t1": 87.815,
+   "pic_s": 0.03,
+   "centre_s": 0.11,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.22
+  },
+  {
+   "id": 67,
+   "nom": "BOUNCY LIQUID POP",
+   "famille": "pop",
+   "fichier": "067-bouncy-liquid-pop.ogg",
+   "t0": 88.12,
+   "t1": 88.76,
+   "pic_s": 0.395,
+   "centre_s": 0.294,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.22
+  },
+  {
+   "id": 68,
+   "nom": "MECHANICAL TYPEWRITER BURST",
+   "famille": "typing",
+   "fichier": "068-mechanical-typewriter-burst.ogg",
+   "t0": 88.955,
+   "t1": 90.125,
+   "pic_s": 0.585,
+   "centre_s": 0.528,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.205
+  },
+  {
+   "id": 69,
+   "nom": "SOFT BUBBLE POP",
+   "famille": "pop",
+   "fichier": "069-soft-bubble-pop.ogg",
+   "t0": 90.34,
+   "t1": 90.675,
+   "pic_s": 0.05,
+   "centre_s": 0.158,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.24
+  },
+  {
+   "id": 70,
+   "nom": "QUICK CORK POP",
+   "famille": "pop",
+   "fichier": "070-quick-cork-pop.ogg",
+   "t0": 90.97,
+   "t1": 91.145,
+   "pic_s": 0.045,
+   "centre_s": 0.049,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.32
+  },
+  {
+   "id": 71,
+   "nom": "RAPID SCROLL CLICKS",
+   "famille": "click",
+   "fichier": "071-rapid-scroll-clicks.ogg",
+   "t0": 91.585,
+   "t1": 92.425,
+   "pic_s": 0.31,
+   "centre_s": 0.347,
+   "parties_s": [
+    0.0,
+    0.675
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.235
+  },
+  {
+   "id": 72,
+   "nom": "DOUBLE UI CLICK",
+   "famille": "click",
+   "fichier": "072-double-ui-click.ogg",
+   "t0": 92.84,
+   "t1": 93.23,
+   "pic_s": 0.015,
+   "centre_s": 0.168,
+   "parties_s": [
+    0.0,
+    0.305
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.44
+  },
+  {
+   "id": 73,
+   "nom": "CRISP FINGER SNAP",
+   "famille": "click",
+   "fichier": "073-crisp-finger-snap.ogg",
+   "t0": 93.65,
+   "t1": 95.835,
+   "pic_s": 0.125,
+   "centre_s": 0.76,
+   "parties_s": [
+    0.0,
+    1.3,
+    1.865
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.2
+  },
+  {
+   "id": 74,
+   "nom": "MOUSE CLICK",
+   "famille": "click",
+   "fichier": "074-mouse-click.ogg",
+   "t0": 96.235,
+   "t1": 96.42,
+   "pic_s": 0.045,
+   "centre_s": 0.062,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.285
+  },
+  {
+   "id": 75,
+   "nom": "DOUBLE MOUSE CLICK",
+   "famille": "click",
+   "fichier": "075-double-mouse-click.ogg",
+   "t0": 96.85,
+   "t1": 97.41,
+   "pic_s": 0.275,
+   "centre_s": 0.218,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.25
+  },
+  {
+   "id": 76,
+   "nom": "RAPID BUBBLE POPS",
+   "famille": "pop",
+   "fichier": "076-rapid-bubble-pops.ogg",
+   "t0": 97.69,
+   "t1": 98.425,
+   "pic_s": 0.14,
+   "centre_s": 0.309,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.29
+  },
+  {
+   "id": 77,
+   "nom": "SPINNING WHEEL CLICKS",
+   "famille": "click",
+   "fichier": "077-spinning-wheel-clicks.ogg",
+   "t0": 98.67,
+   "t1": 99.08,
+   "pic_s": 0.245,
+   "centre_s": 0.197,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.22
+  },
+  {
+   "id": 78,
+   "nom": "LIQUID SPLASH GULP",
+   "famille": "pop",
+   "fichier": "078-liquid-splash-gulp.ogg",
+   "t0": 99.295,
+   "t1": 99.74,
+   "pic_s": 0.125,
+   "centre_s": 0.19,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.195
+  },
+  {
+   "id": 79,
+   "nom": "WATER SPLASH POUR",
+   "famille": "foley",
+   "fichier": "079-water-splash-pour.ogg",
+   "t0": 99.995,
+   "t1": 100.465,
+   "pic_s": 0.15,
+   "centre_s": 0.215,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.245
+  },
+  {
+   "id": 80,
+   "nom": "CARTOON FOGHORN HONK",
+   "famille": "foley",
+   "fichier": "080-cartoon-foghorn-honk.ogg",
+   "t0": 100.665,
+   "t1": 101.315,
+   "pic_s": 0.16,
+   "centre_s": 0.158,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.215
+  },
+  {
+   "id": 81,
+   "nom": "PAPER TEAR RIP",
+   "famille": "foley",
+   "fichier": "081-paper-tear-rip.ogg",
+   "t0": 101.66,
+   "t1": 102.235,
+   "pic_s": 0.145,
+   "centre_s": 0.206,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.36
+  },
+  {
+   "id": 82,
+   "nom": "CARTOON SPRING BOING",
+   "famille": "pop",
+   "fichier": "082-cartoon-spring-boing.ogg",
+   "t0": 102.625,
+   "t1": 103.345,
+   "pic_s": 0.02,
+   "centre_s": 0.196,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.325
+  },
+  {
+   "id": 83,
+   "nom": "SOFT AIR SWISH",
+   "famille": "whoosh",
+   "fichier": "083-soft-air-swish.ogg",
+   "t0": 103.575,
+   "t1": 104.675,
+   "pic_s": 0.42,
+   "centre_s": 0.387,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.225
+  },
+  {
+   "id": 84,
+   "nom": "CARTOON SQUEAK",
+   "famille": "pop",
+   "fichier": "084-cartoon-squeak.ogg",
+   "t0": 105.195,
+   "t1": 105.685,
+   "pic_s": 0.075,
+   "centre_s": 0.108,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.545
+  },
+  {
+   "id": 85,
+   "nom": "DIGITAL COUNTER BEEPS",
+   "famille": "glitch",
+   "fichier": "085-digital-counter-beeps.ogg",
+   "t0": 106.305,
+   "t1": 106.815,
+   "pic_s": 0.475,
+   "centre_s": 0.258,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.305
+  },
+  {
+   "id": 86,
+   "nom": "PAPER CRUMPLE",
+   "famille": "foley",
+   "fichier": "086-paper-crumple.ogg",
+   "t0": 107.215,
+   "t1": 108.995,
+   "pic_s": 0.23,
+   "centre_s": 0.415,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.315
+  },
+  {
+   "id": 87,
+   "nom": "STEAM RELEASE HISS",
+   "famille": "foley",
+   "fichier": "087-steam-release-hiss.ogg",
+   "t0": 109.315,
+   "t1": 111.11,
+   "pic_s": 0.22,
+   "centre_s": 0.331,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.315
+  },
+  {
+   "id": 88,
+   "nom": "AIR HISS SPRAY",
+   "famille": "foley",
+   "fichier": "088-air-hiss-spray.ogg",
+   "t0": 111.425,
+   "t1": 112.37,
+   "pic_s": 0.065,
+   "centre_s": 0.171,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.275
+  },
+  {
+   "id": 89,
+   "nom": "WRONG ANSWER BUZZER",
+   "famille": "glitch",
+   "fichier": "089-wrong-answer-buzzer.ogg",
+   "t0": 112.715,
+   "t1": 113.415,
+   "pic_s": 0.225,
+   "centre_s": 0.287,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.315
+  },
+  {
+   "id": 90,
+   "nom": "FAST ZIPPER PULL",
+   "famille": "foley",
+   "fichier": "090-fast-zipper-pull.ogg",
+   "t0": 113.83,
+   "t1": 114.495,
+   "pic_s": 0.215,
+   "centre_s": 0.265,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.43
+  },
+  {
+   "id": 91,
+   "nom": "SCISSORS SNIP",
+   "famille": "click",
+   "fichier": "091-scissors-snip.ogg",
+   "t0": 114.795,
+   "t1": 115.24,
+   "pic_s": 0.03,
+   "centre_s": 0.058,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.295
+  },
+  {
+   "id": 92,
+   "nom": "AWKWARD SILENCE CRICKETS",
+   "famille": "foley",
+   "fichier": "092-awkward-silence-crickets.ogg",
+   "t0": 116.01,
+   "t1": 118.24,
+   "pic_s": 1.585,
+   "centre_s": 1.058,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.26
+  },
+  {
+   "id": 93,
+   "nom": "PAPER RIP",
+   "famille": "foley",
+   "fichier": "093-paper-rip.ogg",
+   "t0": 118.455,
+   "t1": 120.92,
+   "pic_s": 2.31,
+   "centre_s": 1.568,
+   "parties_s": [
+    0.0,
+    0.625,
+    2.08
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.205
+  },
+  {
+   "id": 94,
+   "nom": "SODA CAN OPEN",
+   "famille": "foley",
+   "fichier": "094-soda-can-open.ogg",
+   "t0": 121.205,
+   "t1": 122.2,
+   "pic_s": 0.02,
+   "centre_s": 0.235,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.205
+  },
+  {
+   "id": 95,
+   "nom": "PAPER CRUMPLE CRINKLE",
+   "famille": "foley",
+   "fichier": "095-paper-crumple-crinkle.ogg",
+   "t0": 122.415,
+   "t1": 123.695,
+   "pic_s": 0.495,
+   "centre_s": 0.53,
+   "parties_s": [
+    0.0
+   ],
+   "coupe_nette": false,
+   "ecart_titre_s": 0.215
+  }
+ ]
+}
