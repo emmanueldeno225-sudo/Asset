@@ -42,4 +42,8 @@ couleur) de ce même objet avec un ressort, pendant que son contenu se floute et
 
 ## Validé par Deno
 
-(à compléter après ses retours sur `demos/formation-morph/`)
+- Version 16:9 de `demos/formation-morph/` refaite avec cook (2 rounds) et validée : mise en page
+  propre au 16:9 (pas un 9:16 réduit), texte grand et peu de mots (pilule « Mes formations → »),
+  fiche produit en largeur, caméra ×1,2 sur chaque clic, écran qui s'assombrit pendant le clic avant
+  le passage au noir, pilule qui s'incline vers la main au survol, fond sombre neutre #0D0B0E et
+  cartes #141215 (mesurés sur la référence), aucune onde au clic.

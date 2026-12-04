@@ -5,7 +5,7 @@ Time: cap 2 h
 Bar: mise en page 9 | lumière 9 | couleur 9 | typo/composants 9 | lisibilité 9 | mouvement 9 (sur 10)
 Calibration offset: aucun (critiques auto-évaluées, voir Decisions)
 Usage: non lisible
-Gate: stills approved [no] | final render [not started]
+Gate: stills approved [yes, Deno : « ok, lance le rendu final »] | final render [fait et vérifié]
 Best so far: round 02, `cook/stills/r02/`, commit de fin de round 02
 
 ## Decisions
@@ -17,7 +17,8 @@ Best so far: round 02, `cook/stills/r02/`, commit de fin de round 02
 
 ## User feedback inbox
 
-- 07:20 "refais la vidéo formation 16:9 avec cook" | round 1 | open
+- 07:20 "refais la vidéo formation 16:9 avec cook" | round 1 | done, proof: cook/compare/r02/all.jpg
+- "ok, lance le rendu final" | après round 02 | done (rendu final lancé)
 
 ---
 
@@ -100,3 +101,12 @@ Top gaps (auto-évalués) :
 Progress note sent: 07:33
 Stop check: bar [auto-évaluée oui, non décisive] | cap [non atteint] | stills approved [no] | final checked [no] -> Gate : attendre l'accord de Deno avant le rendu final
 Next focus: retours de Deno ; sinon rendu final (60 i/s, 4 sous-images de flou) + pose de la bande son calée.
+
+## Ship
+
+Time: 07:46 UTC | durée totale du run : 07:25 → 07:46
+Rendu final : `demos/formation-morph/formation-jumeau-ia-16x9.mp4`, 1200 images en 199 s (4 processus, 4 sous-images de flou par image, soit environ 0,17 s par image).
+Contrôle du fichier (measured, ffprobe / ebur128) : h264 1920×1080, 60 i/s, 20,000 s, piste AAC ; −16,4 LUFS intégré, crête vraie −4,7 dBFS.
+Son : piste du 9:16 posée telle quelle (même minutage) ; écarts au temps mesurés 1 ms / 0 ms / 0 ms ; non revu à l'oreille.
+Première image : fond uni (comme la référence) ; couverture proposée `demos/formation-morph/couverture-16x9.jpg` (7,2 s) à choisir à la publication.
+Stop check: bar [auto-évaluée oui] | cap [respecté] | stills approved [yes] | final checked [yes] -> run terminé. Le prochain run cook commencera par archiver ce dossier dans cook-archive/2026-12-04/.

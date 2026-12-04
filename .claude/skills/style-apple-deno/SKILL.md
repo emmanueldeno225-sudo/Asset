@@ -124,10 +124,13 @@ amortie ; passage clair → sombre par un disque à bord doux depuis le point de
 bleue sous la carte en mode sombre ; main macOS au lieu de la flèche.
 
 **Les deux formats depuis la même page** : `const WIDE = location.pathname.includes('-169')`,
-`VIDEO` en 1920×1080 si `WIDE`, échelle du monde `S = 0.74` (l'objet tient en hauteur), et un lien
-`index-169.html → index.html` ; on rend `index.html` (9:16) puis `index-169.html` (16:9). Les
-éléments hors caméra (fondus, halos) se placent avec `W2S(x, y)` (monde → écran). La piste son
-mixée pour le 9:16 se pose telle quelle sur le 16:9 (même minutage).
+`VIDEO` en 1920×1080 si `WIDE`, un lien `index-169.html → index.html`, puis rendre les deux fichiers.
+En 16:9, ne pas rétrécir la version verticale (texte trop petit, cartes en colonne au milieu d'un
+écran large) : écrire une mise en page dédiée sous la classe `.wide` (états `ST_W`, curseur `CUR_W`,
+caméra `CAM_W`), avec texte grand et peu de mots, cartes en largeur et caméra plus proche sur les
+clics. Méthode validée avec cook sur `demos/formation-morph/` (voir `cook/ROUNDS.md` de ce run).
+Les éléments hors caméra (fondus, halos) se placent avec `W2S(x, y)`. La piste son mixée pour un
+format se pose telle quelle sur l'autre si le minutage est identique.
 
 **Musique calée** : coupe la piste pour que son pic tombe sur la transition-signature, puis cale
 les autres grands moments sur les temps **mesurés** par librosa (pas sur un tempo arrondi) ;
