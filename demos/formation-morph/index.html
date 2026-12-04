@@ -90,12 +90,75 @@ img { display: block; }
 .rip { position: absolute; left: 0; top: 0; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(120,150,255,.22); border: 2px solid rgba(255,255,255,.75); opacity: 0; }
 #ctl { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; display: flex; gap: 12px; align-items: center; background: rgba(20,20,24,.92); color: #fff; font: 13px system-ui; z-index: 9; }
 #ctl button { background: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; } #ctl input { flex: 1; }
+/* ── 16:9 : mise en page dédiée (cook, round 1) ── */
+.wide #darkWipe { background: radial-gradient(closest-side, #0E0C10 0%, #0D0B0E 78%, rgba(13,11,14,0) 100%); }
+.wide #dimVeil { background: #0D0B0E !important; }
+.wide #lightGlow { background: radial-gradient(closest-side, rgba(150,195,255,.85), rgba(175,205,255,.42) 45%, rgba(236,238,250,0) 100%); }
+.wide #cLogo { width: 1000px; height: 280px; margin: -140px 0 0 -500px; }
+.wide #mark { left: 402px; top: 24px; width: 196px; height: 230px; }
+.wide #word { left: 638px; top: 38px; }
+.wide #word .w1 { font-size: 150px; }
+.wide #word .w2 { font-size: 60px; margin-top: 14px; }
+.wide #cPill { width: 700px; height: 170px; margin: -85px 0 0 -350px; line-height: 170px; font-size: 62px; }
+.wide #cMenu { width: 1040px; height: 680px; margin: -340px 0 0 -520px; }
+.wide #mHead { left: 56px; top: 48px; font-size: 52px; }
+.wide #mSub { left: 58px; top: 116px; font-size: 32px; }
+.wide #mHover { left: 32px; width: 976px; height: 84px; }
+.wide .row { left: 56px; width: 930px; height: 84px; }
+.wide .row img { top: 6px; width: 72px; height: 72px; border-radius: 16px; }
+.wide .row div { left: 100px; top: 18px; font-size: 40px; }
+.wide #cMenu .row:nth-child(4) { top: 180px !important; } .wide #cMenu .row:nth-child(5) { top: 272px !important; }
+.wide #cMenu .row:nth-child(6) { top: 364px !important; } .wide #cMenu .row:nth-child(7) { top: 456px !important; }
+.wide #cMenu .row:nth-child(8) { top: 548px !important; }
+.wide #cProd { width: 1480px; height: 700px; margin: -350px 0 0 -740px; }
+.wide #pImg { left: 32px; top: 32px; width: 600px; height: 636px; }
+.wide #pTitle { left: 680px; top: 60px; width: 780px; font-size: 48px; }
+.wide #pMeta { left: 682px; top: 196px; font-size: 34px; }
+.wide .chip { left: 680px; height: 64px; font-size: 40px; }
+.wide .chip i { width: 60px; height: 60px; top: 2px; }
+.wide .chip span { left: 86px; top: 8px; }
+.wide #ch1 { top: 270px !important; } .wide #ch2 { top: 350px !important; } .wide #ch3 { top: 430px !important; }
+.wide #pBtn { left: 680px; top: 546px; width: 768px; height: 112px; line-height: 112px; }
+.wide #cBar { width: 1560px; height: 120px; margin: -60px 0 0 -780px; }
+.wide #sweep { height: 120px; }
+.wide #cCheck { width: 1100px; height: 560px; margin: -280px 0 0 -550px; }
+.wide #kTitle { left: 56px; top: 52px; font-size: 52px; }
+.wide #kLabel { left: 58px; top: 146px; font-size: 34px; }
+.wide #kField { left: 56px; top: 200px; width: 988px; height: 120px; border-radius: 26px; }
+.wide #kText { left: 36px; top: 32px; font-size: 48px; }
+.wide #kCaret { top: 32px; height: 56px; }
+.wide #kCancel { left: 600px; top: 434px; font-size: 40px; }
+.wide #kOk { left: 780px; top: 410px; width: 264px; height: 104px; border-radius: 52px; line-height: 104px; font-size: 42px; }
+.wide #cProg { width: 1100px; height: 470px; margin: -235px 0 0 -550px; }
+.wide #gTitle { left: 56px; top: 48px; font-size: 46px; }
+.wide #gX { left: 1010px; top: 46px; font-size: 44px; }
+.wide .prow { left: 56px; width: 988px; height: 130px; }
+.wide #cProg .prow:nth-child(3) { top: 150px !important; } .wide #cProg .prow:nth-child(4) { top: 290px !important; }
+.wide .prow i { width: 72px; height: 72px; top: 34px; }
+.wide .prow i svg { width: 72px; height: 72px; }
+.wide .prow .lb { left: 104px; top: 14px; font-size: 34px; }
+.wide .prow .tr { left: 104px; top: 74px; width: 760px; height: 18px; border-radius: 9px; }
+.wide .prow .fl { height: 18px; border-radius: 9px; }
+.wide .prow .ck { left: 900px; top: 50px; width: 64px; height: 64px; }
+.wide .prow .ck svg { width: 64px; height: 64px; }
+.wide #cOk { width: 240px; height: 240px; margin: -120px 0 0 -120px; }
+.wide #cOk svg { width: 240px; height: 240px; }
+.wide #okLabel { font-size: 60px; }
+.wide #bPortrait { width: 140px; height: 140px; } .wide #bPortrait img { width: 128px; height: 128px; }
+.wide #bStar { width: 76px; height: 76px; } .wide #bStar svg { width: 66px; height: 66px; }
+.wide #endText { left: -420px; width: 1920px; top: 700px; font-size: 140px; }
+.wide #endPill { top: 1080px; height: 140px; border-radius: 70px; }
+.wide #endPillIn { width: 900px; height: 140px; }
+.wide #endPillIn img { left: 46px !important; top: 30px !important; width: 68px !important; height: 80px !important; }
+.wide #endPillIn div { left: 140px !important; top: 42px !important; font-size: 48px !important; }
+.wide #endSub { left: -420px; width: 1920px; top: 1262px; font-size: 44px; }
 .render #ctl { display: none; }
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="lightGlow"></div>
+  <div id="dimVeil" style="position:absolute;inset:0;background:#0A0B10;opacity:0"></div>
   <div id="darkWipe" class="wipe"></div>
   <div id="lightWipe" class="wipe"></div>
   <div id="world">
@@ -173,10 +236,11 @@ img { display: block; }
   15.35 « Crée du contenu. Sans te filmer. » mot à mot ; 17.0 pilule du lien           impact doux                */
 const WIDE = location.pathname.includes('-169');
 window.VIDEO = WIDE ? { w: 1920, h: 1080, duration: 20 } : { w: 1080, h: 1920, duration: 20 };
-const S = WIDE ? 0.74 : 1;                                  // 16:9 : tout l'objet est réduit pour tenir en hauteur
+const S = 1;                                                // 16:9 : mise en page dédiée (classe .wide), pas de réduction
 const RENDER = location.search.includes('render'); if (RENDER) document.documentElement.classList.add('render');
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 $('#stage').style.width = VIDEO.w + 'px'; $('#stage').style.height = VIDEO.h + 'px';
+if (WIDE) { $('#stage').classList.add('wide'); $('#cPill').innerHTML = 'Mes formations&nbsp;&nbsp;→'; }
 function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
 const SP = (t, t0, resp = 0.4, damp = 1) => spring(t - t0, 2 * Math.PI / resp, damp);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -189,7 +253,7 @@ const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 
 
 // ── the morphing object: additive springs between states ──
 //            t      w     h     r    cx   cy   resp  damp
-const ST = [[0,     220,  220,  110, 540, 960],
+const ST_V = [[0,     220,  220,  110, 540, 960],
             [1.10,  760,  200,  100, 540, 960, .50, 1],
             [2.00,  780,  150,   75, 540, 960, .45, .85],
             [3.50,  900,  800,   52, 540, 960, .52, .8],
@@ -198,9 +262,20 @@ const ST = [[0,     220,  220,  110, 540, 960],
             [9.25,  840,  560,   48, 540, 960, .48, .8],
             [11.50, 840,  440,   48, 540, 960, .45, .85],
             [13.45, 230,  230,  115, 540, 900, .5, .72]];
+const ST_W = [[0,     300,  300,  150, 540, 960],
+            [1.10, 1000,  280,  140, 540, 960, .50, 1],
+            [2.00,  700,  170,   85, 540, 960, .45, .85],
+            [3.50, 1040,  680,   48, 540, 960, .52, .8],
+            [5.45, 1480,  700,   52, 540, 960, .55, .86],
+            [8.80, 1560,  120,   60, 540, 960, .38, .9],
+            [9.25, 1100,  560,   48, 540, 960, .48, .8],
+            [11.50, 1100, 470,   48, 540, 960, .45, .85],
+            [13.45, 240,  240,  120, 540, 920, .5, .72]];
+const ST = WIDE ? ST_W : ST_V;
 const prop = (i, t) => { let v = ST[0][i]; for (let k = 1; k < ST.length; k++) v += (ST[k][i] - ST[k - 1][i]) * SP(t, ST[k][0], ST[k][6], ST[k][7]); return v; };
 // background colour of the object (rgba), mixed over short eases
-const COL = [[0, [255, 255, 255, 0]], [2.0, [255, 255, 255, 1], .28], [3.5, [22, 23, 30, 1], .3], [8.8, [10, 127, 224, 1], .18], [9.25, [22, 23, 30, 1], .25], [13.45, [10, 132, 255, 1], .3]];
+const CARD = WIDE ? [20, 18, 21, 1] : [22, 23, 30, 1];          // 16:9 : noir neutre mesuré sur la référence
+const COL = [[0, [255, 255, 255, 0]], [2.0, [255, 255, 255, 1], .28], [3.5, CARD, WIDE ? .16 : .3], [8.8, [10, 127, 224, 1], .18], [9.25, CARD, .25], [13.45, [10, 132, 255, 1], .3]];
 const colAt = t => { let c = COL[0][1]; for (let k = 1; k < COL.length; k++) { const m = ease(seg(t, COL[k][0], COL[k][0] + COL[k][2])); c = c.map((v, i) => lerp(v, COL[k][1][i], m)); } return c; };
 // 3D tilt impulses [t, rotX, rotY, rotZ]
 const TILT = [[3.35, 16, -14, 0], [3.5, 0, 22, 0], [5.25, 6, 0, 0], [5.45, -18, 0, 0], [8.55, 14, 6, 0], [8.8, 0, -26, -7], [9.25, 0, 18, 3], [9.72, 5, -4, 0], [11.3, 12, 8, 0], [11.5, 16, 0, 0], [13.45, 0, -24, 0]];
@@ -212,9 +287,13 @@ const pressAmt = t => { let p = 0; PRESSES.forEach(([a, b]) => { if (t >= a && t
 const LAYERS = [['#cLogo', 0, 1.95], ['#cPill', 2.05, 3.5], ['#cMenu', 3.72, 5.45], ['#cProd', 5.7, 8.8], ['#cBar', 8.8, 9.25], ['#cCheck', 9.4, 11.5], ['#cProg', 11.68, 13.45], ['#cOk', 13.55, 99]];
 
 // cursor path (world) and camera targets
-const CUR = [[0, 980, 1700], [2.5, 980, 1700], [3.15, 604, 992], [3.62, 604, 992], [4.35, 420, 812], [4.75, 448, 922], [5.45, 448, 922], [5.95, 930, 1260], [7.8, 930, 1260], [8.35, 604, 1436], [8.8, 604, 1436], [9.62, 330, 948], [10.95, 330, 948], [11.25, 822, 1128], [11.7, 822, 1128], [12.2, 960, 1520]];
+const CUR_V = [[0, 980, 1700], [2.5, 980, 1700], [3.15, 604, 992], [3.62, 604, 992], [4.35, 420, 812], [4.75, 448, 922], [5.45, 448, 922], [5.95, 930, 1260], [7.8, 930, 1260], [8.35, 604, 1436], [8.8, 604, 1436], [9.62, 330, 948], [10.95, 330, 948], [11.25, 822, 1128], [11.7, 822, 1128], [12.2, 960, 1520]];
+const CUR_W = [[0, 1250, 1500], [2.5, 1250, 1500], [3.15, 610, 985], [3.62, 610, 985], [4.35, 420, 842], [4.75, 440, 934], [5.45, 440, 934], [5.95, 1360, 1150], [7.8, 1360, 1150], [8.35, 880, 1226], [8.8, 880, 1226], [9.62, 380, 948], [10.95, 380, 948], [11.25, 905, 1146], [11.7, 905, 1146], [12.2, 1300, 1450]];
+const CUR = WIDE ? CUR_W : CUR_V;
 const cx = kf(CUR.map(c => [c[0], c[1]])), cy = kf(CUR.map(c => [c[0], c[2]]));
-const CAM = [[0, 540, 960, 1.0], [1.0, 540, 960, 1.06], [2.2, 540, 960, 1.0], [3.2, 560, 970, 1.12], [3.55, 552, 966, 1.08], [4.1, 540, 960, 1.0], [4.8, 520, 900, 1.06], [5.5, 540, 960, 1.0], [7.7, 540, 960, 1.0], [8.35, 540, 1240, 1.1], [8.8, 540, 960, 1.0], [9.65, 520, 950, 1.18], [10.95, 540, 960, 1.18], [11.3, 680, 1050, 1.16], [11.7, 540, 960, 1.04], [13.3, 540, 940, 1.08], [13.9, 540, 960, 1.16], [15.1, 540, 960, 1.16], [15.7, 540, 960, 1.0], [20, 540, 960, 1.03]];
+const CAM_V = [[0, 540, 960, 1.0], [1.0, 540, 960, 1.06], [2.2, 540, 960, 1.0], [3.2, 560, 970, 1.12], [3.55, 552, 966, 1.08], [4.1, 540, 960, 1.0], [4.8, 520, 900, 1.06], [5.5, 540, 960, 1.0], [7.7, 540, 960, 1.0], [8.35, 540, 1240, 1.1], [8.8, 540, 960, 1.0], [9.65, 520, 950, 1.18], [10.95, 540, 960, 1.18], [11.3, 680, 1050, 1.16], [11.7, 540, 960, 1.04], [13.3, 540, 940, 1.08], [13.9, 540, 960, 1.16], [15.1, 540, 960, 1.16], [15.7, 540, 960, 1.0], [20, 540, 960, 1.03]];
+const CAM_W = [[0, 540, 960, 1.0], [1.0, 540, 960, 1.05], [2.2, 540, 960, 1.0], [3.15, 580, 975, 1.22], [3.55, 570, 970, 1.2], [4.1, 540, 960, 1.0], [4.8, 500, 920, 1.1], [5.5, 540, 960, 1.0], [7.7, 540, 960, 1.0], [8.35, 760, 1150, 1.18], [8.8, 540, 960, 1.0], [9.65, 470, 950, 1.22], [10.95, 560, 960, 1.22], [11.3, 760, 1080, 1.2], [11.7, 540, 960, 1.04], [13.3, 540, 940, 1.08], [13.9, 540, 950, 1.18], [15.1, 540, 950, 1.18], [15.7, 540, 960, 1.0], [20, 540, 960, 1.03]];
+const CAM = WIDE ? CAM_W : CAM_V;
 let camAt;
 function bake() {
   const fx = kf(CAM.map(z => [z[0], z[1]])), fy = kf(CAM.map(z => [z[0], z[2]])), fz = kf(CAM.map(z => [z[0], Math.log(z[3])]));
@@ -237,8 +316,9 @@ function seekFrame(t) {
 
   // backgrounds: light glow burst, dark wipe from the pill, light wipe from the check
   { const [gx, gy] = W2S(540, 960), lg = $('#lightGlow'), m = kz * S; lg.style.left = (gx - 840 * m) + 'px'; lg.style.top = (gy - 800 * m) + 'px'; lg.style.width = 1680 * m + 'px'; lg.style.height = 1600 * m + 'px'; }
-  $('#lightGlow').style.opacity = 0.9 * ease(seg(t, 0.45, 0.9)) * (1 - ease(seg(t, 1.3, 2.2))) + 0.35 * bellish(t, 3.0, 3.3, 3.5);
-  const dw = ease(seg(t, 3.46, 3.98)); const dwe = $('#darkWipe');
+  $('#lightGlow').style.opacity = 0.9 * ease(seg(t, 0.45, 0.9)) * (1 - ease(seg(t, 1.3, 2.2))) + (WIDE ? 0.75 : 0.35) * bellish(t, 3.0, 3.3, 3.5);
+  const dw = WIDE ? ease(seg(t, 3.42, 3.9)) : ease(seg(t, 3.46, 3.98));
+  $('#dimVeil').style.opacity = WIDE ? 0.62 * ease(seg(t, 3.38, 3.6)) * (1 - seg(t, 15.4, 15.8)) : 0; const dwe = $('#darkWipe');
   { const [x, y] = W2S(540, 960); dwe.style.left = x + 'px'; dwe.style.top = y + 'px'; } dwe.style.transform = `scale(${dw * 15})`; dwe.style.visibility = t >= 3.5 ? 'visible' : 'hidden';
   const lw = easeInOutQuart(seg(t, 15.115, 15.765)); const lwe = $('#lightWipe');
   { const [x, y] = W2S(540, 900); lwe.style.left = x + 'px'; lwe.style.top = y + 'px'; } lwe.style.transform = `scale(${lw * 15})`; lwe.style.visibility = t >= 15.115 ? 'visible' : 'hidden';
@@ -249,7 +329,7 @@ function seekFrame(t) {
     el.style.transform = `translate(${Math.cos(a) * R}px,${Math.sin(a) * R}px) rotate(${i * 120 + (1 - conv) * 140}deg) scale(${lerp(1.3, .55, conv)})`;
     el.style.opacity = seg(t, 0.08, 0.25) * (1 - seg(t, 0.52, 0.66)); el.style.filter = `blur(${(1 - conv) * 10}px)`; });
   const ma = SP(t, 0.55, 0.5, 0.72);
-  const markX = lerp(0, -165, SP(t, 1.1, 0.5, 1));
+  const markX = lerp(0, WIDE ? -240 : -165, SP(t, 1.1, 0.5, 1));
   $('#mark').style.transform = `translateX(${markX}px) scale(${lerp(.5, 1, ma)})`; $('#mark').style.opacity = clamp(ma * 1.6); $('#mark').style.filter = `blur(${(1 - clamp(ma)) * 12}px)`;
   $('#word').style.transform = `translateX(${markX + 2}px)`;
   $$('#word span').forEach((s, i) => { const a = SP(t, 1.22 + (i < 4 ? i * 0.05 : 0.26 + (i - 4) * 0.032), 0.45, 1); s.style.opacity = clamp(a * 1.3); s.style.filter = `blur(${(1 - a) * 12}px)`; s.style.transform = `translateX(${(1 - a) * -18}px)`; });
@@ -262,13 +342,14 @@ function seekFrame(t) {
   o.style.boxShadow = dark ? 'inset 0 0 0 2px rgba(255,255,255,.07), 0 30px 80px rgba(0,0,0,.45)' : `0 22px 60px rgba(40,70,170,${0.18 * c[3]})`;
   let rx = 0, ry = 0, rz = 0; TILT.forEach(([t0, a, b, d]) => { const k = g(t - t0); rx += a * k; ry += b * k; rz += d * k; });
   const hoverLift = 0.03 * bellish(t, 3.0, 3.2, 3.36);
+  if (WIDE) { const hv = bellish(t, 2.92, 3.22, 3.36); rx += -7 * hv; ry += 13 * hv; }   // la pilule s'incline vers la main au survol (référence)
   o.style.transform = `perspective(1800px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${1 + hoverLift - 0.045 * pressAmt(t)})`;
   o.style.visibility = t < 15.65 ? 'visible' : 'hidden';
   $('#pillGlow').style.opacity = 0.8 * seg(t, 2.05, 2.5) * (1 - seg(t, 3.5, 3.8)) + 0.5 * bellish(t, 3.0, 3.2, 3.5);
   // blue glow under the object in the dark phase
-  const gl = $('#glow'), gw = w * 1.55 + 160, gh = h * 1.45 + 260;
+  const gl = $('#glow'), gw = w * (WIDE ? 1.2 : 1.55) + (WIDE ? 120 : 160), gh = h * (WIDE ? 1.15 : 1.45) + (WIDE ? 180 : 260);
   gl.style.left = (ocx - gw / 2) + 'px'; gl.style.top = (ocy - gh / 2 + 50) + 'px'; gl.style.width = gw + 'px'; gl.style.height = gh + 'px';
-  gl.style.opacity = (0.9 + 0.25 * pressAmt(t)) * ease(seg(t, 3.7, 4.3)) * (1 - ease(seg(t, 15.15, 15.6))) + 0.25 * bellish(t, 13.45, 13.7, 15.0);
+  gl.style.opacity = (WIDE ? 0.62 : 1) * (0.9 + 0.25 * pressAmt(t)) * ease(seg(t, 3.7, 4.3)) * (1 - ease(seg(t, 15.15, 15.6))) + 0.25 * bellish(t, 13.45, 13.7, 15.0);
 
   // content layers: blur in, blur out while the container morphs
   LAYERS.forEach(([s, a, b]) => { const el = $(s), i = SP(t, a, 0.42, 1), out = easeIn(seg(t, b - 0.06, b + 0.16));
@@ -277,7 +358,7 @@ function seekFrame(t) {
   if (t < 0.5) $('#cLogo').style.opacity = 1, $('#cLogo').style.filter = 'none';
 
   // menu: one hover highlight travels between rows; press flash
-  const rowY = [190, 302, 414, 526, 638];
+  const rowY = WIDE ? [180, 272, 364, 456, 548] : [190, 302, 414, 526, 638];
   const hy = lerp(rowY[0], rowY[1], SP(t, 4.5, 0.28, 1));
   $('#mHover').style.top = hy + 'px'; $('#mHover').style.opacity = seg(t, 4.3, 4.45);
   $('#mHover').style.background = `rgb(${hex('#262936').map((v, i) => Math.round(lerp(v, hex('#33384B')[i], bellish(t, 5.25, 5.3, 5.5)))).join(',')})`;
@@ -298,29 +379,29 @@ function seekFrame(t) {
   $('#kOk').style.background = `rgb(${hex('#0A7FE0').map((v, i) => Math.round(lerp(v, hex('#2E9BFF')[i], bellish(t, 11.05, 11.25, 11.45)))).join(',')})`;
 
   // progress
-  $('#f1').style.width = 540 * ease(seg(t, 11.95, 12.75)) + 'px'; $('#f2').style.width = 540 * ease(seg(t, 12.25, 13.15)) + 'px';
+  const FW = WIDE ? 760 : 540; $('#f1').style.width = FW * ease(seg(t, 11.95, 12.75)) + 'px'; $('#f2').style.width = FW * ease(seg(t, 12.25, 13.15)) + 'px';
   [['#c1', 12.78], ['#c2', 13.18]].forEach(([s, a]) => { const k = SP(t, a, 0.35, 0.65); $(s).style.transform = `scale(${k})`; $(s).style.opacity = clamp(k * 2); });
 
   // ok: check draws, label, badges pop
   $('#okPath').style.strokeDashoffset = 150 * (1 - easeOut(seg(t, 13.62, 13.92)));
   const lb = SP(t, 13.85, 0.5, 1), lbo = easeIn(seg(t, 15.0, 15.25)); const ol = $('#okLabel');
-  ol.style.top = (ocy + 150) + 'px'; ol.style.opacity = clamp(lb * 1.3) * (1 - lbo); ol.style.filter = `blur(${(1 - lb) * 14 + lbo * 14}px)`; ol.style.transform = `translateY(${(1 - lb) * 30}px)`;
-  [['#bPortrait', 14.02, 70, -92, 60], ['#bStar', 14.1, 128, -40, 33]].forEach(([s, a, dx, dy, half]) => { const k = SP(t, a, 0.45, 0.62), el = $(s);
+  ol.style.top = (ocy + (WIDE ? 168 : 150)) + 'px'; ol.style.opacity = clamp(lb * 1.3) * (1 - lbo); ol.style.filter = `blur(${(1 - lb) * 14 + lbo * 14}px)`; ol.style.transform = `translateY(${(1 - lb) * 30}px)`;
+  (WIDE ? [['#bPortrait', 14.02, 78, -98, 70], ['#bStar', 14.1, 142, -44, 38]] : [['#bPortrait', 14.02, 70, -92, 60], ['#bStar', 14.1, 128, -40, 33]]).forEach(([s, a, dx, dy, half]) => { const k = SP(t, a, 0.45, 0.62), el = $(s);
     el.style.left = (ocx + dx - half) + 'px'; el.style.top = (ocy + dy - half) + 'px'; el.style.transform = `scale(${k * (1 - easeIn(seg(t, 15.0, 15.25)))})`; el.style.opacity = clamp(k * 2); });
 
   // end
   const es = [15.75, 15.95, 16.12, 16.6, 16.78, 16.92];
   $$('#endText span').forEach((s, i) => { const a = SP(t, es[i], 0.55, 1); s.style.opacity = clamp(a * 1.4); s.style.filter = `blur(${(1 - a) * 18}px)`; s.style.transform = `translateY(${(1 - a) * 36}px) scale(${lerp(.94, 1, a)})`; });
-  const pg = SP(t, 17.536, 0.55, 0.8), pw = lerp(124, 780, clamp(pg, 0, 1.06)), pill = $('#endPill');
+  const pg = SP(t, 17.536, 0.55, 0.8), PW = WIDE ? 900 : 780, pw = lerp(WIDE ? 140 : 124, PW, clamp(pg, 0, 1.06)), pill = $('#endPill');
   pill.style.width = pw + 'px'; pill.style.left = (540 - pw / 2) + 'px'; pill.style.opacity = clamp(SP(t, 17.436, .3, 1) * 1.5); pill.style.transform = `scale(${lerp(.6, 1, SP(t, 17.436, .35, .85))})`;
-  $('#endPillIn').style.opacity = seg(t, 17.69, 17.94); $('#endPillIn').style.transform = `translateX(${(pw - 780) / 2}px)`;
+  $('#endPillIn').style.opacity = seg(t, 17.69, 17.94); $('#endPillIn').style.transform = `translateX(${(pw - PW) / 2}px)`;
   const su = SP(t, 18.14, 0.55, 1); $('#endSub').style.opacity = su; $('#endSub').style.filter = `blur(${(1 - su) * 12}px)`;
 
   // cursor (hand) + ripples
   const cop = seg(t, 2.5, 2.7) * (1 - seg(t, 11.85, 12.1));
   const cs = 1 - 0.16 * pressAmt(t), X = cx(t), Y = cy(t);
   $('#cursor').style.opacity = cop; $('#cursor').style.transform = `translate(${X - 30}px,${Y - 2}px) scale(${cs})`;
-  PRESSES.forEach(([a], i) => { const rr = $('#r' + i), u = seg(t, a, a + 0.5); rr.style.opacity = u > 0 && u < 1 ? (1 - u) * 0.9 : 0; rr.style.transform = `translate(${cx(a)}px,${cy(a)}px) scale(${lerp(.2, 1.25, easeOut(u))})`; });
+  PRESSES.forEach(([a], i) => { const rr = $('#r' + i), u = seg(t, a, a + 0.5); rr.style.opacity = !WIDE && u > 0 && u < 1 ? (1 - u) * 0.9 : 0; rr.style.transform = `translate(${cx(a)}px,${cy(a)}px) scale(${lerp(.2, 1.25, easeOut(u))})`; });
 }
 function bellish(t, a, b, c) { return ease(seg(t, a, b)) * (1 - ease(seg(t, b, c))); }
 function easeInOutQuart(x) { x = clamp(x); return x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; }
