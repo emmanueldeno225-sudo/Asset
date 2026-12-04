@@ -30,6 +30,17 @@ Réalisation de Claude dans ce style : `demos/deno-tiktok-apple/` (20 s, 9:16, v
 - Caméra : zooms longs et doux vers l'élément actif, puis recul pour montrer l'ensemble.
 - Aucun grain, aucun néon (sauf le passage sombre « Expressions »), aucun cadre HUD.
 
+## Ce que dit la voix de la référence (transcrite avec ecoute-audio)
+
+> « Is it possible to learn Apple-style motion graphics in 20 minutes? Well, yes. Most people don't
+> realize how simple it is. You just need two components: expression, timing. And if you add
+> 60 frames per second, you're going to get that buttery smooth Apple-style animations. […] We're
+> going to use the technique known as morphing. It will allow us to go from one shape to another.
+> And if you use the right timing and bounce expression, it will look premium […] »
+
+Traduction pour nous : **morphing** (une forme devient la suivante) + **timing** juste + **rebond
+dosé** (expression « bounce ») + **60 i/s**. C'est exactement ce que codent nos ressorts.
+
 ## Ajouts validés par Deno (vidéo `deno-tiktok-apple`)
 
 - Format vertical 1080×1920 à 60 i/s, 20 s.

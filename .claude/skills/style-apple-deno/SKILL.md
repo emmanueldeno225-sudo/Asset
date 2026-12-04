@@ -14,7 +14,9 @@ l'élan d'un objet physique. Le style a été validé par Deno sur `demos/deno-t
 
 1. Lis `references/apple-style/NOTES.md` à la racine du dépôt et regarde `planche-1ips.jpg`.
    C'est la référence de Deno ; ce skill en est la traduction en règles.
-2. Si Deno envoie une nouvelle vidéo de référence, analyse-la avec
+2. Si Deno envoie une nouvelle vidéo de référence, regarde-la avec le skill `claude-real-video`
+   (`crv <video> -o crv-out/<slug> --grid --adaptive --fps-floor 0.25`) et écoute sa bande son avec
+   `ecoute-audio` (voix transcrite, tempo, drops) ; à défaut, analyse-la avec
    `.claude/skills/style-apple-deno/scripts/ref-sheet.sh <video> <dossier>` (ajoute `<début_s> <durée_s>` pour zoomer sur un passage) (planches d'images), regarde les planches, puis
    ajoute ce qu'il faut reprendre dans le `NOTES.md` du style (minutage → ce qui se passe →
    pourquoi ça marche). Range le clip dans `references/<style>/`.
