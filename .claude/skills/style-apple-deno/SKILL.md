@@ -111,6 +111,26 @@ la saisie au clavier et pendant l'ouverture d'app.
 partout, grain, cadres HUD, emoji dans un titre, plus d'un accent par scène, rebond sur un fondu,
 texte plus petit que lisible une fois zoomé (≥ 26 px à l'écran).
 
+## 3 bis. Variante « morph UI » (un seul objet qui se transforme)
+
+Quand Deno veut « très fluide, transitions dynamiques » ou envoie une démo d'interface qui ne
+coupe jamais : lis `references/morph-ui/NOTES.md` et pars de `demos/formation-morph/index.html`
+(validé comme test sur sa formation). Un seul élément `#obj` traverse toute la vidéo ; sa
+géométrie est une somme de ressorts entre des états `[t, w, h, r, cx, cy, response, damping]`,
+son contenu change par couches floutées, chaque clic et chaque morph donne une impulsion 3D
+amortie ; passage clair → sombre par un disque à bord doux depuis le point de clic ; lueur
+bleue sous la carte en mode sombre ; main macOS au lieu de la flèche.
+
+**Les deux formats depuis la même page** : `const WIDE = location.pathname.includes('-169')`,
+`VIDEO` en 1920×1080 si `WIDE`, échelle du monde `S = 0.74` (l'objet tient en hauteur), et un lien
+`index-169.html → index.html` ; on rend `index.html` (9:16) puis `index-169.html` (16:9). Les
+éléments hors caméra (fondus, halos) se placent avec `W2S(x, y)` (monde → écran). La piste son
+mixée pour le 9:16 se pose telle quelle sur le 16:9 (même minutage).
+
+**Musique calée** : coupe la piste pour que son pic tombe sur la transition-signature, puis cale
+les autres grands moments sur les temps **mesurés** par librosa (pas sur un tempo arrondi) ;
+sinon `sound_pass.py` décale toute la musique pour mieux coller et le pic part ailleurs.
+
 ## 4. Construire
 
 Pars de `assets/starter.html` : copie-le en `demos/<projet>/index.html`, copie `assets/fonts/` en
@@ -123,6 +143,9 @@ Contrat de page (rendu image par image) :
   aucun état gardé d'une image à l'autre. Ce qui a un historique (caméra) est pré-calculé.
 - N'expose `window.seek` qu'après `document.fonts.ready` **et** `img.decode()` de toutes les images,
   et après avoir mesuré ce qu'il faut (lignes de texte via `getClientRects`).
+  N'écris **pas** `function seek(t)` au niveau global : une déclaration de fonction existe dès le
+  chargement, le rendu démarrerait avant l'initialisation. Nomme-la `seekFrame` et fais
+  `window.seek = seekFrame` à la fin de l'init.
 - Pour cacher un bloc qui contient des enfants à `visibility: visible`, utilise `display: none`
   (un enfant visible reste visible sous un parent `visibility: hidden`).
 - Chemins relatifs (`assets/...`, `fonts/...`) : la page est rendue en `file://`.

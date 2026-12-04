@@ -1,0 +1,13 @@
+.sound-effects/
+sound-effects-cache/
+check.png
+render.log
+*_seg*.mp4
+*_segs.txt
+*_silent.mp4
+*.pcm
+sound-out/*
+!sound-out/SOUND.md
+!sound-out/CREDITS.txt
+render169.log
+check169.png

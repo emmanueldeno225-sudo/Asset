@@ -1,0 +1,129 @@
+[
+ {
+  "t": 0.12,
+  "type": "movement",
+  "desc": "éclats qui convergent"
+ },
+ {
+  "t": 0.58,
+  "type": "appear",
+  "desc": "logo D se matérialise"
+ },
+ {
+  "t": 2.0,
+  "type": "movement",
+  "desc": "logo → pilule"
+ },
+ {
+  "t": 3.35,
+  "type": "click",
+  "desc": "clic pilule"
+ },
+ {
+  "t": 3.5,
+  "type": "scene_cut",
+  "desc": "passage au sombre"
+ },
+ {
+  "t": 3.82,
+  "type": "appear",
+  "desc": "lignes du menu"
+ },
+ {
+  "t": 4.5,
+  "type": "hover_or_small_ui",
+  "desc": "survol ligne 2"
+ },
+ {
+  "t": 5.25,
+  "type": "click",
+  "desc": "clic Jumeau IA"
+ },
+ {
+  "t": 5.45,
+  "type": "movement",
+  "desc": "menu → fiche produit"
+ },
+ {
+  "t": 6.78,
+  "type": "appear",
+  "desc": "bouton Acheter"
+ },
+ {
+  "t": 8.55,
+  "type": "click",
+  "desc": "clic Acheter maintenant"
+ },
+ {
+  "t": 8.8,
+  "type": "movement",
+  "desc": "fiche → barre bleue"
+ },
+ {
+  "t": 9.25,
+  "type": "appear",
+  "desc": "barre → Finaliser l achat"
+ },
+ {
+  "t": 9.72,
+  "type": "click",
+  "desc": "clic champ e-mail"
+ },
+ {
+  "t": 9.95,
+  "type": "typing",
+  "desc": "saisie e-mail",
+  "dur": 0.95
+ },
+ {
+  "t": 11.3,
+  "type": "click",
+  "desc": "clic Valider"
+ },
+ {
+  "t": 11.5,
+  "type": "movement",
+  "desc": "→ Accès en cours"
+ },
+ {
+  "t": 12.78,
+  "type": "success",
+  "desc": "coche paiement"
+ },
+ {
+  "t": 13.18,
+  "type": "success",
+  "desc": "coche accès"
+ },
+ {
+  "t": 13.45,
+  "type": "movement",
+  "desc": "carte → coche"
+ },
+ {
+  "t": 13.62,
+  "type": "success",
+  "desc": "Accès débloqué"
+ },
+ {
+  "t": 14.02,
+  "type": "appear",
+  "desc": "badge portrait"
+ },
+ {
+  "t": 15.115,
+  "type": "scene_cut",
+  "desc": "retour au clair"
+ },
+ {
+  "t": 16.736,
+  "type": "build_up",
+  "desc": "montée vers la pilule",
+  "dur": 0.8
+ },
+ {
+  "t": 17.536,
+  "type": "reveal",
+  "desc": "pilule du lien"
+ }
+]

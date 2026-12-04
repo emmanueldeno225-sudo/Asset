@@ -102,7 +102,7 @@ function build() {
   camAt = t => { const f = clamp(t / dt, 0, N - 1.001), i = Math.floor(f), k = f - i; return [lerp(ax[i], ax[i + 1], k), lerp(ay[i], ay[i + 1], k), Math.exp(lerp(az[i], az[i + 1], k))]; };
 }
 
-function seek(t) {
+function seekFrame(t) {
   t = clamp(t, 0, VIDEO.duration - 1e-4);
   const [cx, cy, cz] = camAt(t); $('#world').style.transform = `translate(540px,960px) scale(${cz}) translate(${-cx}px,${-cy}px)`;
   // titre : mots qui sortent du flou, décalages irréguliers, sortie plus rapide
@@ -140,11 +140,11 @@ addEventListener('resize', fit); fit();
 (async () => {
   await document.fonts.ready; await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
-  build(); window.seek = seek; seek(0);
+  build(); window.seek = seekFrame; seekFrame(0);
   if (!RENDER) { let on = false, t0 = 0, off = 0; const now = () => on ? (off + (performance.now() - t0) / 1000) % VIDEO.duration : off;
     $('#scrub').max = VIDEO.duration; $('#pp').onclick = () => { if (on) { off = now(); on = false; } else { t0 = performance.now(); on = true; } $('#pp').textContent = on ? '❚❚ Pause' : '▶ Lecture'; };
     $('#scrub').oninput = e => { off = +e.target.value; t0 = performance.now(); };
-    (function loop() { const t = now(); seek(t); $('#scrub').value = t; $('#tl').textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); })(); }
+    (function loop() { const t = now(); seekFrame(t); $('#scrub').value = t; $('#tl').textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); })(); }
 })();
 </script>
 </body>

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formation Jumeau IA</title>
+<style>
+@font-face { font-family: 'Inter'; src: url(fonts/inter.woff2) format('woff2'); font-weight: 100 900; }
+:root { --ink: #1D1D1F; --muted: #6E6E73; --blue: #0A84FF; --brand: #008DE4; --card: #16171E; --line: #2A2D3A; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #dfe2ee; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0;
+  background: linear-gradient(180deg, #F3F4FB 0%, #ECEEFA 55%, #E6E9F7 100%); font-family: 'Inter', system-ui, sans-serif; color: var(--ink); }
+.abs { position: absolute; left: 0; top: 0; } .nw { white-space: nowrap; }
+img { display: block; }
+#lightGlow { position: absolute; left: -300px; top: 160px; width: 1680px; height: 1600px; background: radial-gradient(closest-side, rgba(150,190,255,.85), rgba(190,180,255,.45) 45%, rgba(236,238,250,0) 100%); opacity: 0; }
+.wipe { position: absolute; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; }
+#darkWipe { background: radial-gradient(closest-side, #0D0F18 0%, #0A0B10 78%, rgba(10,11,16,0) 100%); }
+#lightWipe { background: radial-gradient(closest-side, #EEF0FA 0%, #EEF0FA 80%, rgba(238,240,250,0) 100%); }
+#world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+#glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(18,105,255,.62), rgba(18,105,255,.22) 48%, rgba(18,105,255,0) 100%); }
+#pillGlow { position: absolute; left: 140px; top: 860px; width: 800px; height: 260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(40,120,255,.35), rgba(40,120,255,0)); opacity: 0; }
+.shard { position: absolute; left: 510px; top: 895px; width: 60px; height: 130px; border-radius: 30px; background: linear-gradient(160deg, #2BA4FF, #0067D6); transform-origin: 30px 65px; }
+
+#obj { position: absolute; overflow: hidden; }
+.cl { position: absolute; left: 50%; top: 50%; }
+/* logo */
+#cLogo { width: 760px; height: 200px; margin: -100px 0 0 -380px; }
+#mark { position: absolute; left: 316px; top: 18px; width: 128px; height: 150px; }
+#word { position: absolute; left: 472px; top: 34px; }
+#word .w1 { font-size: 98px; font-weight: 800; color: #008DE4; letter-spacing: -0.01em; line-height: .9; }
+#word .w2 { font-size: 40px; font-weight: 600; color: #7C8798; letter-spacing: .38em; margin-top: 10px; }
+#word span { display: inline-block; }
+/* pill */
+#cPill { width: 780px; height: 150px; margin: -75px 0 0 -390px; text-align: center; line-height: 150px; font-size: 50px; font-weight: 650; color: #0A6FD8; letter-spacing: -0.015em; }
+/* menu */
+#cMenu { width: 900px; height: 800px; margin: -400px 0 0 -450px; color: #EDEFF6; }
+#mHead { position: absolute; left: 52px; top: 52px; font-size: 46px; font-weight: 750; letter-spacing: -0.02em; }
+#mSub { position: absolute; left: 54px; top: 116px; font-size: 30px; color: #8C90A0; }
+#mHover { position: absolute; left: 32px; width: 836px; height: 104px; border-radius: 24px; background: #262936; }
+.row { position: absolute; left: 52px; width: 800px; height: 104px; }
+.row img { position: absolute; left: 0; top: 12px; width: 80px; height: 80px; border-radius: 18px; object-fit: cover; }
+.row div { position: absolute; left: 108px; top: 30px; font-size: 35px; font-weight: 550; color: #E4E6EE; letter-spacing: -0.01em; }
+/* product */
+#cProd { width: 900px; height: 1218px; margin: -609px 0 0 -450px; color: #fff; }
+#pImg { position: absolute; left: 32px; top: 32px; width: 836px; height: 478px; border-radius: 30px; object-fit: cover; object-position: 50% 0%; }
+#pTitle { position: absolute; left: 44px; top: 538px; width: 820px; font-size: 50px; font-weight: 750; line-height: 1.14; letter-spacing: -0.025em; }
+#pMeta { position: absolute; left: 46px; top: 678px; font-size: 32px; color: #9A9EAD; }
+.chip { position: absolute; left: 44px; height: 64px; font-size: 36px; font-weight: 550; color: #E4E6EE; }
+.chip i { position: absolute; left: 0; top: 4px; width: 56px; height: 56px; border-radius: 16px; }
+.chip span { position: absolute; left: 80px; top: 10px; white-space: nowrap; }
+#pBtn { position: absolute; left: 32px; top: 1018px; width: 836px; height: 130px; border-radius: 34px; background: #0A7FE0; text-align: center; line-height: 130px; font-size: 46px; font-weight: 700; color: #fff; }
+/* bar sweep */
+#cBar { width: 920px; height: 112px; margin: -56px 0 0 -460px; }
+#sweep { position: absolute; top: 0; width: 260px; height: 112px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+/* checkout */
+#cCheck { width: 840px; height: 560px; margin: -280px 0 0 -420px; color: #fff; }
+#kTitle { position: absolute; left: 48px; top: 54px; font-size: 46px; font-weight: 750; letter-spacing: -0.02em; }
+#kLabel { position: absolute; left: 50px; top: 148px; font-size: 31px; color: #9A9EAD; }
+#kField { position: absolute; left: 48px; top: 200px; width: 744px; height: 110px; border-radius: 24px; background: #0E0F15; border: 2px solid #2A2D3A; }
+#kText { position: absolute; left: 34px; top: 30px; font-size: 40px; color: #fff; white-space: nowrap; }
+#kCaret { position: absolute; top: 28px; width: 4px; height: 52px; border-radius: 2px; background: #0A84FF; }
+#kCancel { position: absolute; left: 430px; top: 420px; font-size: 36px; color: #9A9EAD; }
+#kOk { position: absolute; left: 600px; top: 400px; width: 192px; height: 92px; border-radius: 46px; background: #0A7FE0; text-align: center; line-height: 92px; font-size: 38px; font-weight: 700; }
+/* progress */
+#cProg { width: 840px; height: 440px; margin: -220px 0 0 -420px; color: #fff; }
+#gTitle { position: absolute; left: 48px; top: 48px; font-size: 42px; font-weight: 750; letter-spacing: -0.02em; }
+#gX { position: absolute; left: 770px; top: 48px; font-size: 42px; color: #8C90A0; }
+.prow { position: absolute; left: 48px; width: 744px; height: 120px; }
+.prow i { position: absolute; left: 0; top: 30px; width: 64px; height: 64px; border-radius: 18px; background: #12305C; }
+.prow .lb { position: absolute; left: 96px; top: 18px; font-size: 30px; color: #9A9EAD; white-space: nowrap; }
+.prow .tr { position: absolute; left: 96px; top: 70px; width: 540px; height: 16px; border-radius: 8px; background: #2A2D3A; overflow: hidden; }
+.prow .fl { position: absolute; left: 0; top: 0; height: 16px; border-radius: 8px; background: linear-gradient(90deg, #0A6FE0, #3BA0FF); }
+.prow .ck { position: absolute; left: 680px; top: 52px; width: 56px; height: 56px; border-radius: 50%; background: #0A84FF; }
+/* ok */
+#cOk { width: 230px; height: 230px; margin: -115px 0 0 -115px; }
+#okLabel { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 54px; font-weight: 750; color: #3D9BFF; letter-spacing: -0.02em; }
+.badge { position: absolute; border-radius: 50%; overflow: hidden; }
+#bPortrait { width: 120px; height: 120px; border: 6px solid #0A0B10; }
+#bPortrait img { width: 108px; height: 108px; }
+#bStar { width: 66px; height: 66px; background: #FED32F; border: 5px solid #0A0B10; }
+/* end */
+#endText { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; font-size: 112px; font-weight: 750; line-height: 1.1; letter-spacing: -0.04em; }
+#endText span { display: inline-block; }
+#endPill { position: absolute; top: 1080px; height: 124px; border-radius: 62px; background: #fff; overflow: hidden; box-shadow: 0 24px 60px rgba(40,60,140,.16); }
+#endPillIn { position: absolute; left: 0; top: 0; width: 780px; height: 124px; }
+#endSub { position: absolute; left: 0; top: 1250px; width: 1080px; text-align: center; font-size: 40px; font-weight: 500; color: #6E6E73; }
+/* cursor */
+#cursor { position: absolute; left: 0; top: 0; width: 72px; height: 86px; transform-origin: 0 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,.28)); }
+.rip { position: absolute; left: 0; top: 0; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(120,150,255,.22); border: 2px solid rgba(255,255,255,.75); opacity: 0; }
+#ctl { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; display: flex; gap: 12px; align-items: center; background: rgba(20,20,24,.92); color: #fff; font: 13px system-ui; z-index: 9; }
+#ctl button { background: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; } #ctl input { flex: 1; }
+.render #ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="lightGlow"></div>
+  <div id="darkWipe" class="wipe"></div>
+  <div id="lightWipe" class="wipe"></div>
+  <div id="world">
+    <div id="pillGlow"></div>
+    <div id="glow"></div>
+    <div class="shard" id="s0"></div><div class="shard" id="s1"></div><div class="shard" id="s2"></div>
+
+    <div id="obj">
+      <div class="cl" id="cLogo"><img id="mark" src="assets/d-mark.png" alt="">
+        <div id="word"><div class="w1 nw" id="w1"></div><div class="w2 nw" id="w2"></div></div></div>
+      <div class="cl nw" id="cPill">Accède à mes formations&nbsp;&nbsp;→</div>
+      <div class="cl" id="cMenu">
+        <div id="mHead" class="nw">Mes formations</div><div id="mSub" class="nw">Deno Service</div>
+        <div id="mHover"></div>
+        <div class="row" style="top:190px"><img src="assets/p1-thumb.jpg" alt=""><div class="nw">1000 prompts pour tes affiches</div></div>
+        <div class="row" style="top:302px"><img src="assets/p2-thumb.jpg" alt=""><div class="nw">Crée du contenu avec ton jumeau IA</div></div>
+        <div class="row" style="top:414px"><img src="assets/p3-thumb.jpg" alt=""><div class="nw">Crée une affiche pro avec l'IA</div></div>
+        <div class="row" style="top:526px"><img src="assets/p4-thumb.jpg" alt=""><div class="nw">Donne vie à tes idées avec l'IA</div></div>
+        <div class="row" style="top:638px"><img src="assets/p5-thumb.jpg" alt=""><div class="nw">Photos stylées avec l'IA</div></div>
+      </div>
+      <div class="cl" id="cProd">
+        <img id="pImg" src="assets/jumeau-ia.jpg" alt="">
+        <div id="pTitle">Crée du contenu professionnel avec ton jumeau IA</div>
+        <div id="pMeta" class="nw"><svg width="30" height="30" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:8px"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="#FED32F"/></svg>6+ avis · Formation 100 % pratique</div>
+        <div class="chip" id="ch1" style="top:754px"><i style="background:#1F6FEB"></i><span>Crée ton image</span></div>
+        <div class="chip" id="ch2" style="top:834px"><i style="background:#8B5CF6"></i><span>Anime-le avec l'IA</span></div>
+        <div class="chip" id="ch3" style="top:914px"><i style="background:#22C55E"></i><span>Publie-le sur tes réseaux</span></div>
+        <div id="pBtn">Acheter maintenant</div>
+      </div>
+      <div class="cl" id="cBar"><div id="sweep"></div></div>
+      <div class="cl" id="cCheck">
+        <div id="kTitle" class="nw">Finaliser l'achat</div><div id="kLabel" class="nw">Adresse e-mail</div>
+        <div id="kField"><div id="kText"></div><div id="kCaret"></div></div>
+        <div id="kCancel" class="nw">Annuler</div><div id="kOk">Valider</div>
+      </div>
+      <div class="cl" id="cProg">
+        <div id="gTitle" class="nw">Accès en cours</div><div id="gX">✕</div>
+        <div class="prow" style="top:140px"><i><svg width="64" height="64" viewBox="0 0 64 64"><rect x="20" y="29" width="24" height="18" rx="4" fill="#3BA0FF"/><path d="M25 29v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#3BA0FF" stroke-width="4"/></svg></i><div class="lb">Paiement sécurisé</div><div class="tr"><div class="fl" id="f1"></div></div>
+          <div class="ck" id="c1"><svg width="56" height="56" viewBox="0 0 56 56"><polyline points="17,29 25,37 40,20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="prow" style="top:270px"><i><svg width="64" height="64" viewBox="0 0 64 64"><path d="M26 22 L44 32 L26 42 Z" fill="#3BA0FF"/></svg></i><div class="lb">Accès à la formation</div><div class="tr"><div class="fl" id="f2"></div></div>
+          <div class="ck" id="c2"><svg width="56" height="56" viewBox="0 0 56 56"><polyline points="17,29 25,37 40,20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <div class="cl" id="cOk"><svg width="230" height="230" viewBox="0 0 230 230"><polyline id="okPath" points="68,118 100,150 164,84" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="150" stroke-dashoffset="150"/></svg></div>
+    </div>
+    <div id="okLabel" class="nw">Accès débloqué !</div>
+    <div class="badge" id="bPortrait"><img src="assets/deno-portrait.jpg" alt=""></div>
+    <div class="badge" id="bStar"><svg width="56" height="56" viewBox="0 0 24 24" style="position:absolute;left:0;top:0"><path d="M12 5l2 4.3 4.6.5-3.4 3.2.9 4.6L12 15.3l-4.1 2.3.9-4.6L5.4 9.8l4.6-.5z" fill="#fff"/></svg></div>
+
+    <div id="endText"><span>Crée</span> <span>du</span> <span>contenu.</span><br><span>Sans</span> <span>te</span> <span>filmer.</span></div>
+    <div id="endPill"><div id="endPillIn">
+      <img src="assets/d-mark.png" style="position:absolute;left:40px;top:28px;width:58px;height:68px" alt="">
+      <div class="nw" style="position:absolute;left:122px;top:36px;font-size:40px;font-weight:650;letter-spacing:-0.015em">denoservice.mychariow.shop</div></div></div>
+    <div id="endSub" class="nw">Formation 100 % pratique · Deno Service</div>
+
+    <div class="rip" id="r0"></div><div class="rip" id="r1"></div><div class="rip" id="r2"></div><div class="rip" id="r3"></div><div class="rip" id="r4"></div>
+    <svg id="cursor" viewBox="0 0 26 31"><path d="M8.6 2.6c0-1.1.9-2 2-2s2 .9 2 2v8.3h.5V9.3c0-1 .9-1.8 1.9-1.8s1.9.8 1.9 1.8v2.4h.5v-.9c0-1 .9-1.8 1.9-1.8s1.8.8 1.8 1.8v1.4h.4c0-1 .8-1.7 1.8-1.7s1.8.8 1.8 1.8v7c0 5.1-3.5 9-8.4 9h-1.7c-2.6 0-4.9-1.2-6.4-3.3L1.3 16.8c-.7-.9-.5-2.2.4-2.8.9-.6 2.1-.4 2.8.5l4.1 4.4V2.6z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><path d="M12.6 14.5v6M16.5 14.5v6M20.4 14.5v6" stroke="#111" stroke-width="1.1" stroke-linecap="round"/></svg>
+  </div>
+</div>
+<div id="ctl"><button id="pp">▶ Lecture</button><input id="scrub" type="range" min="0" max="20" step="0.001" value="0"><span id="tl">0.00 s</span></div>
+
+<script>
+/* PLAN (20 s, 1080×1920, 60 i/s) — un seul objet qui se transforme, jamais de coupe
+  0.15  3 éclats bleus convergent → logo « D » se matérialise (lueur claire)        whoosh doux, pop
+  1.10  le logo glisse, « DENO SERVICE » s'écrit lettre par lettre                    —
+  2.00  l'ensemble se fond en pilule « Accède à mes formations → »                   swoosh
+  3.35  la main clique, la pilule s'incline ; 3.50 passage au sombre + lueur bleue,   clic, whoosh (la musique démarre fort)
+        la pilule devient le menu des 5 formations réelles
+  4.35  survol, 5.25 clic « Crée du contenu avec ton jumeau IA »                       ticks, clic
+  5.45  le menu devient la fiche produit (affiche réelle, 3 étapes, bouton)            whoosh
+  8.55  clic « Acheter maintenant » ; 8.80 la carte s'écrase en barre bleue            clic, swoosh
+  9.25  barre → « Finaliser l'achat », 9.72 clic champ, 9.95 saisie e-mail            pop, clic, clavier
+  11.30 clic « Valider » ; 11.50 → « Accès en cours », barres qui se remplissent       clic, whoosh, dings
+  13.45 la carte se réduit en coche bleue lumineuse, « Accès débloqué ! », portrait    ding, pop
+  14.75 retour au clair depuis la coche                                                whoosh
+  15.35 « Crée du contenu. Sans te filmer. » mot à mot ; 17.0 pilule du lien           impact doux                */
+const WIDE = location.pathname.includes('-169');
+window.VIDEO = WIDE ? { w: 1920, h: 1080, duration: 20 } : { w: 1080, h: 1920, duration: 20 };
+const S = WIDE ? 0.74 : 1;                                  // 16:9 : tout l'objet est réduit pour tenir en hauteur
+const RENDER = location.search.includes('render'); if (RENDER) document.documentElement.classList.add('render');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$('#stage').style.width = VIDEO.w + 'px'; $('#stage').style.height = VIDEO.h + 'px';
+function spring(t, w = 14, z = 0.82) { if (t <= 0) return 0; if (z >= 1) return 1 - Math.exp(-w * t) * (1 + w * t); const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+const SP = (t, t0, resp = 0.4, damp = 1) => spring(t - t0, 2 * Math.PI / resp, damp);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = x => (x = clamp(x), 1 - Math.pow(1 - x, 3)), easeIn = x => (x = clamp(x), x * x * x);
+const lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
+const kf = keys => t => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) { const [a, va] = keys[i - 1], [b, vb, e = ease] = keys[i]; if (t <= b) return lerp(va, vb, e((t - a) / (b - a))); } return keys[keys.length - 1][1]; };
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const rng = s => () => (s = (s + 0x6D2B79F5) | 0, s = Math.imul(s ^ (s >>> 15), 1 | s), s ^= s + Math.imul(s ^ (s >>> 7), 61 | s), ((s ^ (s >>> 14)) >>> 0) / 4294967296);
+
+// ── the morphing object: additive springs between states ──
+//            t      w     h     r    cx   cy   resp  damp
+const ST = [[0,     220,  220,  110, 540, 960],
+            [1.10,  760,  200,  100, 540, 960, .50, 1],
+            [2.00,  780,  150,   75, 540, 960, .45, .85],
+            [3.50,  900,  800,   52, 540, 960, .52, .8],
+            [5.45,  900, 1218,   56, 540, 960, .55, .86],
+            [8.80,  920,  112,   56, 540, 960, .38, .9],
+            [9.25,  840,  560,   48, 540, 960, .48, .8],
+            [11.50, 840,  440,   48, 540, 960, .45, .85],
+            [13.45, 230,  230,  115, 540, 900, .5, .72]];
+const prop = (i, t) => { let v = ST[0][i]; for (let k = 1; k < ST.length; k++) v += (ST[k][i] - ST[k - 1][i]) * SP(t, ST[k][0], ST[k][6], ST[k][7]); return v; };
+// background colour of the object (rgba), mixed over short eases
+const COL = [[0, [255, 255, 255, 0]], [2.0, [255, 255, 255, 1], .28], [3.5, [22, 23, 30, 1], .3], [8.8, [10, 127, 224, 1], .18], [9.25, [22, 23, 30, 1], .25], [13.45, [10, 132, 255, 1], .3]];
+const colAt = t => { let c = COL[0][1]; for (let k = 1; k < COL.length; k++) { const m = ease(seg(t, COL[k][0], COL[k][0] + COL[k][2])); c = c.map((v, i) => lerp(v, COL[k][1][i], m)); } return c; };
+// 3D tilt impulses [t, rotX, rotY, rotZ]
+const TILT = [[3.35, 16, -14, 0], [3.5, 0, 22, 0], [5.25, 6, 0, 0], [5.45, -18, 0, 0], [8.55, 14, 6, 0], [8.8, 0, -26, -7], [9.25, 0, 18, 3], [9.72, 5, -4, 0], [11.3, 12, 8, 0], [11.5, 16, 0, 0], [13.45, 0, -24, 0]];
+const g = u => u <= 0 ? 0 : Math.exp(-u * 5.2) * Math.sin(u * 10.5) * 2.1;
+const PRESSES = [[3.35, 3.5], [5.25, 5.4], [8.55, 8.7], [9.72, 9.82], [11.3, 11.45]];
+const pressAmt = t => { let p = 0; PRESSES.forEach(([a, b]) => { if (t >= a && t < b) p = easeOut(seg(t, a, a + 0.05)); else if (t >= b && t < b + 0.35) p = Math.max(p, 1 - SP(t, b, 0.25, 1)); }); return p; };
+
+// content layers: [selector, in, out]
+const LAYERS = [['#cLogo', 0, 1.95], ['#cPill', 2.05, 3.5], ['#cMenu', 3.72, 5.45], ['#cProd', 5.7, 8.8], ['#cBar', 8.8, 9.25], ['#cCheck', 9.4, 11.5], ['#cProg', 11.68, 13.45], ['#cOk', 13.55, 99]];
+
+// cursor path (world) and camera targets
+const CUR = [[0, 980, 1700], [2.5, 980, 1700], [3.15, 604, 992], [3.62, 604, 992], [4.35, 420, 812], [4.75, 448, 922], [5.45, 448, 922], [5.95, 930, 1260], [7.8, 930, 1260], [8.35, 604, 1436], [8.8, 604, 1436], [9.62, 330, 948], [10.95, 330, 948], [11.25, 822, 1128], [11.7, 822, 1128], [12.2, 960, 1520]];
+const cx = kf(CUR.map(c => [c[0], c[1]])), cy = kf(CUR.map(c => [c[0], c[2]]));
+const CAM = [[0, 540, 960, 1.0], [1.0, 540, 960, 1.06], [2.2, 540, 960, 1.0], [3.2, 560, 970, 1.12], [3.55, 552, 966, 1.08], [4.1, 540, 960, 1.0], [4.8, 520, 900, 1.06], [5.5, 540, 960, 1.0], [7.7, 540, 960, 1.0], [8.35, 540, 1240, 1.1], [8.8, 540, 960, 1.0], [9.65, 520, 950, 1.18], [10.95, 540, 960, 1.18], [11.3, 680, 1050, 1.16], [11.7, 540, 960, 1.04], [13.3, 540, 940, 1.08], [13.9, 540, 960, 1.16], [15.1, 540, 960, 1.16], [15.7, 540, 960, 1.0], [20, 540, 960, 1.03]];
+let camAt;
+function bake() {
+  const fx = kf(CAM.map(z => [z[0], z[1]])), fy = kf(CAM.map(z => [z[0], z[2]])), fz = kf(CAM.map(z => [z[0], Math.log(z[3])]));
+  const dt = 1 / 240, N = Math.ceil(VIDEO.duration / dt) + 2, w = 2 * Math.PI / 0.42, ax = new Float32Array(N), ay = new Float32Array(N), az = new Float32Array(N);
+  let x = fx(0), y = fy(0), z = fz(0), vx = 0, vy = 0, vz = 0;
+  for (let i = 0; i < N; i++) { const t = i * dt; ax[i] = x; ay[i] = y; az[i] = z; vx += (w * w * (fx(t) - x) - 2 * w * vx) * dt; vy += (w * w * (fy(t) - y) - 2 * w * vy) * dt; vz += (w * w * (fz(t) - z) - 2 * w * vz) * dt; x += vx * dt; y += vy * dt; z += vz * dt; }
+  camAt = t => { const f = clamp(t / dt, 0, N - 1.001), i = Math.floor(f), k = f - i; return [lerp(ax[i], ax[i + 1], k), lerp(ay[i], ay[i + 1], k), Math.exp(lerp(az[i], az[i + 1], k))]; };
+}
+
+// typing (human rhythm, seeded)
+const EMAIL = 'ton.email@gmail.com', KT = []; { const r = rng(5); let tk = 9.95; for (const c of EMAIL) { KT.push(tk); tk += 0.035 + r() * 0.05 + (c === '@' || c === '.' ? 0.06 : 0); } }
+
+// wordmark letters
+{ const mk = (el, s) => [...s].forEach(c => { const sp = document.createElement('span'); sp.textContent = c; el.appendChild(sp); }); mk($('#w1'), 'DENO'); mk($('#w2'), 'SERVICE'); }
+
+function seekFrame(t) {
+  t = clamp(t, 0, VIDEO.duration - 1e-4);
+  const [kx, ky, kz] = camAt(t); $('#world').style.transform = `translate(${VIDEO.w / 2}px,${VIDEO.h / 2}px) scale(${kz * S}) translate(${-kx}px,${-ky}px)`;
+  const W2S = (x, y) => [VIDEO.w / 2 + (x - kx) * kz * S, VIDEO.h / 2 + (y - ky) * kz * S];   // monde → écran
+
+  // backgrounds: light glow burst, dark wipe from the pill, light wipe from the check
+  { const [gx, gy] = W2S(540, 960), lg = $('#lightGlow'), m = kz * S; lg.style.left = (gx - 840 * m) + 'px'; lg.style.top = (gy - 800 * m) + 'px'; lg.style.width = 1680 * m + 'px'; lg.style.height = 1600 * m + 'px'; }
+  $('#lightGlow').style.opacity = 0.9 * ease(seg(t, 0.45, 0.9)) * (1 - ease(seg(t, 1.3, 2.2))) + 0.35 * bellish(t, 3.0, 3.3, 3.5);
+  const dw = ease(seg(t, 3.46, 3.98)); const dwe = $('#darkWipe');
+  { const [x, y] = W2S(540, 960); dwe.style.left = x + 'px'; dwe.style.top = y + 'px'; } dwe.style.transform = `scale(${dw * 15})`; dwe.style.visibility = t >= 3.5 ? 'visible' : 'hidden';
+  const lw = easeInOutQuart(seg(t, 15.115, 15.765)); const lwe = $('#lightWipe');
+  { const [x, y] = W2S(540, 900); lwe.style.left = x + 'px'; lwe.style.top = y + 'px'; } lwe.style.transform = `scale(${lw * 15})`; lwe.style.visibility = t >= 15.115 ? 'visible' : 'hidden';
+
+  // intro shards → logo mark
+  const conv = SP(t, 0.12, 0.55, 0.9);
+  [0, 1, 2].forEach(i => { const a = (i * 120 - 90 + (1 - conv) * 70) * Math.PI / 180, R = (1 - conv) * 430, el = $('#s' + i);
+    el.style.transform = `translate(${Math.cos(a) * R}px,${Math.sin(a) * R}px) rotate(${i * 120 + (1 - conv) * 140}deg) scale(${lerp(1.3, .55, conv)})`;
+    el.style.opacity = seg(t, 0.08, 0.25) * (1 - seg(t, 0.52, 0.66)); el.style.filter = `blur(${(1 - conv) * 10}px)`; });
+  const ma = SP(t, 0.55, 0.5, 0.72);
+  const markX = lerp(0, -165, SP(t, 1.1, 0.5, 1));
+  $('#mark').style.transform = `translateX(${markX}px) scale(${lerp(.5, 1, ma)})`; $('#mark').style.opacity = clamp(ma * 1.6); $('#mark').style.filter = `blur(${(1 - clamp(ma)) * 12}px)`;
+  $('#word').style.transform = `translateX(${markX + 2}px)`;
+  $$('#word span').forEach((s, i) => { const a = SP(t, 1.22 + (i < 4 ? i * 0.05 : 0.26 + (i - 4) * 0.032), 0.45, 1); s.style.opacity = clamp(a * 1.3); s.style.filter = `blur(${(1 - a) * 12}px)`; s.style.transform = `translateX(${(1 - a) * -18}px)`; });
+
+  // object geometry, colour, tilt, press
+  const w = prop(1, t), h = prop(2, t), r = Math.min(prop(3, t), Math.min(w, h) / 2), ocx = prop(4, t), ocy = prop(5, t);
+  const o = $('#obj'); o.style.left = (ocx - w / 2) + 'px'; o.style.top = (ocy - h / 2) + 'px'; o.style.width = w + 'px'; o.style.height = h + 'px'; o.style.borderRadius = r + 'px';
+  const c = colAt(t); o.style.background = `rgba(${c[0]},${c[1]},${c[2]},${c[3]})`;
+  const dark = t >= 3.6 && t < 15.3;
+  o.style.boxShadow = dark ? 'inset 0 0 0 2px rgba(255,255,255,.07), 0 30px 80px rgba(0,0,0,.45)' : `0 22px 60px rgba(40,70,170,${0.18 * c[3]})`;
+  let rx = 0, ry = 0, rz = 0; TILT.forEach(([t0, a, b, d]) => { const k = g(t - t0); rx += a * k; ry += b * k; rz += d * k; });
+  const hoverLift = 0.03 * bellish(t, 3.0, 3.2, 3.36);
+  o.style.transform = `perspective(1800px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${1 + hoverLift - 0.045 * pressAmt(t)})`;
+  o.style.visibility = t < 15.65 ? 'visible' : 'hidden';
+  $('#pillGlow').style.opacity = 0.8 * seg(t, 2.05, 2.5) * (1 - seg(t, 3.5, 3.8)) + 0.5 * bellish(t, 3.0, 3.2, 3.5);
+  // blue glow under the object in the dark phase
+  const gl = $('#glow'), gw = w * 1.55 + 160, gh = h * 1.45 + 260;
+  gl.style.left = (ocx - gw / 2) + 'px'; gl.style.top = (ocy - gh / 2 + 50) + 'px'; gl.style.width = gw + 'px'; gl.style.height = gh + 'px';
+  gl.style.opacity = (0.9 + 0.25 * pressAmt(t)) * ease(seg(t, 3.7, 4.3)) * (1 - ease(seg(t, 15.15, 15.6))) + 0.25 * bellish(t, 13.45, 13.7, 15.0);
+
+  // content layers: blur in, blur out while the container morphs
+  LAYERS.forEach(([s, a, b]) => { const el = $(s), i = SP(t, a, 0.42, 1), out = easeIn(seg(t, b - 0.06, b + 0.16));
+    el.style.opacity = clamp(i * 1.3) * (1 - out); el.style.filter = `blur(${(1 - i) * 14 + out * 18}px)`; el.style.transform = `scale(${lerp(.96, 1, i) + out * 0.05})`;
+    el.style.display = t >= a - 0.05 && t < b + 0.2 ? 'block' : 'none'; });
+  if (t < 0.5) $('#cLogo').style.opacity = 1, $('#cLogo').style.filter = 'none';
+
+  // menu: one hover highlight travels between rows; press flash
+  const rowY = [190, 302, 414, 526, 638];
+  const hy = lerp(rowY[0], rowY[1], SP(t, 4.5, 0.28, 1));
+  $('#mHover').style.top = hy + 'px'; $('#mHover').style.opacity = seg(t, 4.3, 4.45);
+  $('#mHover').style.background = `rgb(${hex('#262936').map((v, i) => Math.round(lerp(v, hex('#33384B')[i], bellish(t, 5.25, 5.3, 5.5)))).join(',')})`;
+  $$('#cMenu .row').forEach((e, i) => { const a = SP(t, 3.82 + [0, .06, .13, .17, .24][i], 0.45, 1); e.style.opacity = clamp(a * 1.3); e.style.transform = `translateY(${(1 - a) * 26}px)`; });
+
+  // product card stagger
+  [['#pImg', 5.72], ['#pTitle', 5.95], ['#pMeta', 6.12], ['#ch1', 6.28], ['#ch2', 6.42], ['#ch3', 6.6], ['#pBtn', 6.78]].forEach(([s, a]) => {
+    $$(s).forEach(el => { const k = SP(t, a, 0.45, 1); el.style.opacity = clamp(k * 1.3); el.style.transform = `translateY(${(1 - k) * 30}px)`; }); });
+  const bh = bellish(t, 8.2, 8.4, 8.6); $('#pBtn').style.background = `rgb(${hex('#0A7FE0').map((v, i) => Math.round(lerp(v, hex('#2E9BFF')[i], bh))).join(',')})`;
+  $('#pBtn').style.boxShadow = `0 0 ${60 * bh}px rgba(46,155,255,${0.6 * bh})`;
+  $('#sweep').style.left = lerp(-280, 940, easeInOutQuart(seg(t, 8.85, 9.2))) + 'px';
+
+  // checkout typing
+  let n = 0; KT.forEach(tk => { if (t >= tk) n++; }); $('#kText').textContent = EMAIL.slice(0, n);
+  $('#kCaret').style.left = (34 + $('#kText').offsetWidth + 4) + 'px';
+  $('#kCaret').style.opacity = t >= 9.8 && t < 11.5 ? ((t > KT[0] - 0.05 && t < KT[KT.length - 1] + 0.1) || Math.floor((t - 9.8) * 2.4) % 2 === 0 ? 1 : 0) : 0;
+  $('#kField').style.borderColor = t >= 9.8 ? '#0A84FF' : '#2A2D3A';
+  $('#kOk').style.background = `rgb(${hex('#0A7FE0').map((v, i) => Math.round(lerp(v, hex('#2E9BFF')[i], bellish(t, 11.05, 11.25, 11.45)))).join(',')})`;
+
+  // progress
+  $('#f1').style.width = 540 * ease(seg(t, 11.95, 12.75)) + 'px'; $('#f2').style.width = 540 * ease(seg(t, 12.25, 13.15)) + 'px';
+  [['#c1', 12.78], ['#c2', 13.18]].forEach(([s, a]) => { const k = SP(t, a, 0.35, 0.65); $(s).style.transform = `scale(${k})`; $(s).style.opacity = clamp(k * 2); });
+
+  // ok: check draws, label, badges pop
+  $('#okPath').style.strokeDashoffset = 150 * (1 - easeOut(seg(t, 13.62, 13.92)));
+  const lb = SP(t, 13.85, 0.5, 1), lbo = easeIn(seg(t, 15.0, 15.25)); const ol = $('#okLabel');
+  ol.style.top = (ocy + 150) + 'px'; ol.style.opacity = clamp(lb * 1.3) * (1 - lbo); ol.style.filter = `blur(${(1 - lb) * 14 + lbo * 14}px)`; ol.style.transform = `translateY(${(1 - lb) * 30}px)`;
+  [['#bPortrait', 14.02, 70, -92, 60], ['#bStar', 14.1, 128, -40, 33]].forEach(([s, a, dx, dy, half]) => { const k = SP(t, a, 0.45, 0.62), el = $(s);
+    el.style.left = (ocx + dx - half) + 'px'; el.style.top = (ocy + dy - half) + 'px'; el.style.transform = `scale(${k * (1 - easeIn(seg(t, 15.0, 15.25)))})`; el.style.opacity = clamp(k * 2); });
+
+  // end
+  const es = [15.75, 15.95, 16.12, 16.6, 16.78, 16.92];
+  $$('#endText span').forEach((s, i) => { const a = SP(t, es[i], 0.55, 1); s.style.opacity = clamp(a * 1.4); s.style.filter = `blur(${(1 - a) * 18}px)`; s.style.transform = `translateY(${(1 - a) * 36}px) scale(${lerp(.94, 1, a)})`; });
+  const pg = SP(t, 17.536, 0.55, 0.8), pw = lerp(124, 780, clamp(pg, 0, 1.06)), pill = $('#endPill');
+  pill.style.width = pw + 'px'; pill.style.left = (540 - pw / 2) + 'px'; pill.style.opacity = clamp(SP(t, 17.436, .3, 1) * 1.5); pill.style.transform = `scale(${lerp(.6, 1, SP(t, 17.436, .35, .85))})`;
+  $('#endPillIn').style.opacity = seg(t, 17.69, 17.94); $('#endPillIn').style.transform = `translateX(${(pw - 780) / 2}px)`;
+  const su = SP(t, 18.14, 0.55, 1); $('#endSub').style.opacity = su; $('#endSub').style.filter = `blur(${(1 - su) * 12}px)`;
+
+  // cursor (hand) + ripples
+  const cop = seg(t, 2.5, 2.7) * (1 - seg(t, 11.85, 12.1));
+  const cs = 1 - 0.16 * pressAmt(t), X = cx(t), Y = cy(t);
+  $('#cursor').style.opacity = cop; $('#cursor').style.transform = `translate(${X - 30}px,${Y - 2}px) scale(${cs})`;
+  PRESSES.forEach(([a], i) => { const rr = $('#r' + i), u = seg(t, a, a + 0.5); rr.style.opacity = u > 0 && u < 1 ? (1 - u) * 0.9 : 0; rr.style.transform = `translate(${cx(a)}px,${cy(a)}px) scale(${lerp(.2, 1.25, easeOut(u))})`; });
+}
+function bellish(t, a, b, c) { return ease(seg(t, a, b)) * (1 - ease(seg(t, b, c))); }
+function easeInOutQuart(x) { x = clamp(x); return x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; }
+
+function fit() { if (RENDER) return; const s = Math.min(innerWidth / VIDEO.w, (innerHeight - 56) / VIDEO.h); $('#stage').style.transform = `scale(${s})`; $('#stage').style.left = (innerWidth - VIDEO.w * s) / 2 + 'px'; }
+addEventListener('resize', fit); fit();
+(async () => {
+  await document.fonts.ready; await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  bake(); window.seek = seekFrame; seekFrame(0);
+  if (!RENDER) { let on = false, t0 = 0, off = 0; const now = () => on ? (off + (performance.now() - t0) / 1000) % VIDEO.duration : off;
+    $('#pp').onclick = () => { if (on) { off = now(); on = false; } else { t0 = performance.now(); on = true; } $('#pp').textContent = on ? '❚❚ Pause' : '▶ Lecture'; };
+    $('#scrub').oninput = e => { off = +e.target.value; t0 = performance.now(); };
+    (function loop() { const t = now(); seekFrame(t); $('#scrub').value = t; $('#tl').textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); })(); }
+})();
+</script>
+</body>
+</html>

@@ -392,7 +392,7 @@ const sugCache = ['', '', ''];
 
 // ── seek(t) ──
 const st = (el, k, v) => { el.style[k] = v; };
-function seek(t) {
+function seekFrame(t) {
   t = clamp(t, 0, VIDEO.duration - 1e-4);
 
   // camera
@@ -542,11 +542,11 @@ addEventListener('resize', fit); fit();
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   $('#pProfile').style.visibility = 'visible'; $('#pProfile').style.transform = 'none';
   buildPaths();
-  window.seek = seek; seek(0);
+  window.seek = seekFrame; seekFrame(0);
   if (!RENDER) { let playing = false, t0 = 0, off = 0; const now = () => playing ? (off + (performance.now() - t0) / 1000) % 20 : off;
     $('#pp').onclick = () => { if (playing) { off = now(); playing = false; } else { t0 = performance.now(); playing = true; } $('#pp').textContent = playing ? '❚❚ Pause' : '▶ Lecture'; };
     $('#scrub').oninput = e => { off = +e.target.value; t0 = performance.now(); };
-    (function loop() { const t = now(); seek(t); $('#scrub').value = t; $('#tl').textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); })(); }
+    (function loop() { const t = now(); seekFrame(t); $('#scrub').value = t; $('#tl').textContent = t.toFixed(2) + ' s'; requestAnimationFrame(loop); })(); }
 })();
 </script>
 </body>

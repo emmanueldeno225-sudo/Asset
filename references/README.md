@@ -11,12 +11,17 @@ Un sous-dossier par style :
 ```
 references/
 ├── README.md                ← ce fichier
-└── apple-style/             ← style Apple (fond clair, ressorts, flou, Dynamic Island)
-    ├── NOTES.md             ← ce qu'il faut reprendre, avec les minutages
-    ├── reference-apple-motion.mp4
-    ├── planche-1ips.jpg     ← une image par seconde (vue d'ensemble)
-    ├── planche-3s-8s.jpg    ← 5 images/s sur les morphings de cartes
-    └── planche-16s-21s.jpg  ← 5 images/s sur le curseur et la sortie 3D
+├── apple-style/             ← style Apple (fond clair, ressorts, flou, Dynamic Island)
+│   ├── NOTES.md             ← ce qu'il faut reprendre, avec les minutages
+│   ├── reference-apple-motion.mp4
+│   ├── planche-1ips.jpg     ← une image par seconde (vue d'ensemble)
+│   ├── planche-3s-8s.jpg    ← 5 images/s sur les morphings de cartes
+│   └── planche-16s-21s.jpg  ← 5 images/s sur le curseur et la sortie 3D
+└── morph-ui/                ← un seul objet qui se transforme sans coupe, clair → sombre, lueur bleue
+    ├── NOTES.md
+    ├── reference-morph-ui.mp4
+    ├── planche-0s-8s.jpg
+    └── planche-8s-16s.jpg
 ```
 
 ## Ajouter une référence
